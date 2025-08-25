@@ -48,10 +48,22 @@
 - type write memory to create a configuration
 - type reload to reload
 ```
+* Cisco Router Config: https://www.cisco.com/c/en/us/td/docs/routers/access/800M/software/800MSCG/routconf.html
 ***
 #### Content 1
+* Lab 1-3
 * <img width="942" height="1020" alt="{4DDD62E0-546D-4A74-95AC-D6B6BFC2881D}" src="https://github.com/user-attachments/assets/d8a761cc-aa12-424c-ae9e-90cd9082b6bc" />
 * <img width="1149" height="870" alt="{27205BCB-197A-4608-9F43-B391BDB71532}" src="https://github.com/user-attachments/assets/1c740a88-e985-4e0f-ba48-e37fce292a64" />
+* Lab 1-1
+  * Router Config:
+    * Router> enable
+    * Router# configure terminal
+    * Router(config)# interface FastEthernet0/0 
+    * Router(config-if)# ip address 192.168.3.1 255.255.255.0
 
+    * Router> enable
+    * Router# configure terminal
+    * Router(config)# interface FastEthernet0/1
+    * Router(config-if)# ip address 192.168.1.1 255.255.255.0
 ***
 #### **Reflection**
