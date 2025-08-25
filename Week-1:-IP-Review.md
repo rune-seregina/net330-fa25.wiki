@@ -1,6 +1,3 @@
-**Overview** <br></br>
-
-***
 **Table of contents**
 * Intro
   * [Resources & Guides](#resources--guides)
