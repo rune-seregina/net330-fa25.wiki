@@ -3,17 +3,14 @@
 ***
 **Table of contents**
 * Intro
-  * [Vocab](#vocab)
   * [Resources & Guides](#resources-&-guides)
 
 * Technical Content
-  * x
+  * [Lab 1-3](#lab-1-3)
+  * [Lab 1-1](#lab-1-1)
 
 * Conclusion
-  * x
-***
-#### **Vocab**
-* x
+  * [Reflection](#reflection)
 ***
 ### Resources & Guides
 * Reset a Cisco Router Password:
@@ -50,35 +47,36 @@
 ```
 * Cisco Router Config: https://www.cisco.com/c/en/us/td/docs/routers/access/800M/software/800MSCG/routconf.html
 ***
-#### Content 1
-* Lab 1-3
+#### Lab 1-3
 * <img width="942" height="1020" alt="{4DDD62E0-546D-4A74-95AC-D6B6BFC2881D}" src="https://github.com/user-attachments/assets/d8a761cc-aa12-424c-ae9e-90cd9082b6bc" />
 * <img width="1149" height="870" alt="{27205BCB-197A-4608-9F43-B391BDB71532}" src="https://github.com/user-attachments/assets/1c740a88-e985-4e0f-ba48-e37fce292a64" />
-* Lab 1-1
-  * Router Config IRL!:
-    * Router> enable
-    * Router# configure terminal
-    * Router(config)# interface FastEthernet0/0 
-    * Router(config-if)# ip address 192.168.3.1 255.255.255.0
+#### Lab 1-1
+* Router Config IRL!:
+  * Router> enable
+  * Router# configure terminal
+  * Router(config)# interface FastEthernet0/0 
+  * Router(config-if)# ip address 192.168.3.1 255.255.255.0
 <br></br>
-    * Router> enable
-    * Router# configure terminal
-    * Router(config)# interface FastEthernet0/1
-    * Router(config-if)# ip address 192.168.1.1 255.255.255.0
-  * <img width="683" height="699" alt="image" src="https://github.com/user-attachments/assets/0bed9df6-dede-413d-94b6-f483040034b8" />
-
+  * Router> enable
+  * Router# configure terminal
+  * Router(config)# interface FastEthernet0/1
+  * Router(config-if)# ip address 192.168.1.1 255.255.255.0
+* <img width="683" height="699" alt="image" src="https://github.com/user-attachments/assets/0bed9df6-dede-413d-94b6-f483040034b8" />
 <br></br>
-  * Booting Kali
-    * Shut down PC
-    * Plug in Bootable Kali
-    * Hit F10
-    * Hit bottom option (USB)
-    * Hit first option
-    * Plug in Ethernet to PC and FE0/1
-    * Use nmtui to change the IP address
-      * 192.168.1.2/24
-      * Gateway: 192.168.1.1
-    * Do the same and update the IP addresses for the "server"
-  * <img width="591" height="406" alt="image" src="https://github.com/user-attachments/assets/2164792a-8262-4b3c-ad84-0172e1e5805b" />
+* Booting Kali
+  * Shut down PC
+  * Plug in Bootable Kali
+  * Hit F10
+  * Hit bottom option (USB)
+  * Hit first option
+  * Plug in Ethernet to PC and FE0/1
+  * Use nmtui to change the IP address
+    * 192.168.1.2/24
+    * Gateway: 192.168.1.1
+  * Do the same and update the IP addresses for the "server"
+* <img width="591" height="406" alt="image" src="https://github.com/user-attachments/assets/2164792a-8262-4b3c-ad84-0172e1e5805b" />
+<br></br>
+* Deliverable 1: screenshot of successful ping from server (3.2) to workstation (1.2)
+  * <img width="692" height="284" alt="image" src="https://github.com/user-attachments/assets/3e502fbe-11c8-4e75-aa91-b2f834a528ee" />
 ***
 #### **Reflection**
