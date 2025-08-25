@@ -81,3 +81,4 @@
   * <img width="692" height="284" alt="image" src="https://github.com/user-attachments/assets/3e502fbe-11c8-4e75-aa91-b2f834a528ee" />
 ***
 #### **Reflection**
+I had a lot of fun getting both un-rusty in Packet Tracer basics and making a simple hardware network for the first time!
