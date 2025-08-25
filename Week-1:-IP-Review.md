@@ -6,6 +6,9 @@
   * [Lab 1-3](#lab-1-3)
   * [Lab 1-1](#lab-1-1)
 
+* Reading Notes
+  * [10.1](#10.1)
+
 * Conclusion
   * [Reflection](#reflection)
 ***
@@ -76,6 +79,12 @@
 <br></br>
 * Deliverable 1: screenshot of successful ping from server (3.2) to workstation (1.2)
   * <img width="692" height="284" alt="image" src="https://github.com/user-attachments/assets/3e502fbe-11c8-4e75-aa91-b2f834a528ee" />
+***
+#### **10.1**
+* Network Layer Overview
+* Router + switch = network + link layer
+  * how would one table contain every host on the internet?
+  * divide & conquer via interior and exterior gateway
 ***
 #### **Reflection**
 I had a lot of fun getting both un-rusty in Packet Tracer basics and making a simple hardware network for the first time!
