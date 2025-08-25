@@ -3,7 +3,7 @@
 ***
 **Table of contents**
 * Intro
-  * [Resources & Guides](#resources-&-guides)
+  * [Resources & Guides](#resources--guides)
 
 * Technical Content
   * [Lab 1-3](#lab-1-3)
