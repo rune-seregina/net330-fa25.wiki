@@ -10,6 +10,7 @@
 ***
 ### Resources & Guides
 * [Subnetting/VLSM table](https://github.com/rune-seregina/net-150-sp24/wiki/Net-150-Lecture-Notes#subnetting-table)
+* Cisco Router command modes: https://www.netwrix.com/cisco-commands-cheat-sheet.html
 ***
 #### Lab 2-1
 * 1. Design Addressing
@@ -27,6 +28,19 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
 130 | StuLab1 | 35 | 10.17.12.0  | /26 | 10.17.12.1/26  | 10.17.12.62/26
 140 | StuLab2 | 35 | 10.17.12.64  | /26  | 10.17.12.65/26  | 10.17.4.126/26
 
+* 2. Subnetting in Packet Tracer
+  * a. Configure Edge Switches
+    * i. VLAN Databases
+      * Click on Switch > Config VLAN Database
+      * Add 100 (FacStaff) and 110 (Student) to all
+      * Add 130 (StuLab1) to East-Edge-02 and 140 (StuLab2) to West0Edge-02
+      * <img width="415" height="245" alt="image" src="https://github.com/user-attachments/assets/7abfa5c7-4a97-4b7a-90b1-b66c93f73b19" />
+    * ii. Configure VLAN Port Assignments (via terminal)
+      * `config t` to configure terminal
+      * `interface range FastEthernet 0/4-12`
+      * `switchport access vlan 100`
+        * changes ports 4-12 to VLAN 100, do for all switches
+      * exit to go back to config
 ***
 #### **Reflection**
 I had a lot of fun getting both un-rusty in Packet Tracer basics and making a simple hardware network for the first time!
