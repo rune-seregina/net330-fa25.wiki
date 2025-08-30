@@ -3,13 +3,13 @@
   * [Resources & Guides](#resources--guides)
 
 * Technical Content
-  * [Lab 2-1](#lab-1-3)
+  * [Lab 2-1](#lab-2-1)
 
 * Conclusion
   * [Reflection](#reflection)
 ***
 ### Resources & Guides
-x
+* [Subnetting/VLSM table](https://github.com/rune-seregina/net-150-sp24/wiki/Net-150-Lecture-Notes#subnetting-table)
 ***
 #### Lab 2-1
 * 1. Design Addressing
@@ -19,13 +19,13 @@ x
 
 VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usable Host Address
 -- | -- | -- | -- | -- | -- | --
-1 | Management | 250 | 10.17.10.0 | /24 | 10.17.10.1/24 | 10.17.10.254/24
-100 | FacStaff | 200 | 10.17.11.0  | /24 | 10.17.11.1/24 | 10.17.11.254/24
-110 | Student | 450 | 10.17.8.0  | /23 | 10.17.8.1/23  | 10.17.9.254/23
-130 | StuLab1 | 35 | 10.17.12.0  | /26 | 10.17.12.1/26  | 10.17.12.62/26
-140 | StuLab2 | 35 | 10.17.12.64  | /26  | 10.17.12.65  | 10.17.4.126/26
 200 | StuWireless | 900 | 10.17.0.0 | /22 | 10.17.0.1/22  | 10.17.3.254/22
 210 | FSWireless | 650 | 10.17.4.0 | /22 | 10.17.4.1/22 | 10.17.7.254/22
+110 | Student | 450 | 10.17.8.0  | /23 | 10.17.8.1/23  | 10.17.9.254/23
+1 | Management | 250 | 10.17.10.0 | /24 | 10.17.10.1/24 | 10.17.10.254/24
+100 | FacStaff | 200 | 10.17.11.0  | /24 | 10.17.11.1/24 | 10.17.11.254/24
+130 | StuLab1 | 35 | 10.17.12.0  | /26 | 10.17.12.1/26  | 10.17.12.62/26
+140 | StuLab2 | 35 | 10.17.12.64  | /26  | 10.17.12.65/26  | 10.17.4.126/26
 
 ***
 #### **Reflection**
