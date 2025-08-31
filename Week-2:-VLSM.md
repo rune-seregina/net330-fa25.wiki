@@ -50,6 +50,10 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
       * West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
         * `interface range FastEthernet 0/21-24`
         * `switchport access vlan 140`
+  * b. Configure End Device
+    * i. Assign FacStaff PC's IP's from VLAN 100 (make sure netmask and gateway are correct)
+      * FacStaff-01 = 10.17.11.2/24
+      * FacStaff-02 = 10.17.11.3/24
 ***
 #### **Reflection**
 I had a lot of fun getting both un-rusty in Packet Tracer basics and making a simple hardware network for the first time!
