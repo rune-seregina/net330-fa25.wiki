@@ -36,11 +36,20 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
       * Add 130 (StuLab1) to East-Edge-02 and 140 (StuLab2) to West0Edge-02
       * <img width="415" height="245" alt="image" src="https://github.com/user-attachments/assets/7abfa5c7-4a97-4b7a-90b1-b66c93f73b19" />
     * ii. Configure VLAN Port Assignments (via terminal)
-      * `config t` to configure terminal
-      * `interface range FastEthernet 0/4-12`
-      * `switchport access vlan 100`
-        * changes ports 4-12 to VLAN 100, do for all switches
-      * exit to go back to config
+      * All edge switches assigned VLAN 100 (FacStaff) on ports 4-12 
+        * `enable`
+        * `config t` to configure terminal
+        * `interface range FastEthernet 0/4-12`
+        * `switchport access vlan 100`
+      * All edge switches assigned VLAN 110 (Student) on ports 13-20
+        * `interface range FastEthernet 0/13-20`
+        * `switchport access vlan 110`
+      * East-Edge-02 assigned VLAN 130 (Lab1) on ports 21-24
+        * `interface range FastEthernet 0/21-24`
+        * `switchport access vlan 130`
+      * West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
+        * `interface range FastEthernet 0/21-24`
+        * `switchport access vlan 140`
 ***
 #### **Reflection**
 I had a lot of fun getting both un-rusty in Packet Tracer basics and making a simple hardware network for the first time!
