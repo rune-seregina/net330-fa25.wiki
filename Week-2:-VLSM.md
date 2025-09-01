@@ -8,7 +8,7 @@
     * [2. Subnetting in Packet Tracer](#2-subnetting-in-packet-tracer)
       * [a. Configure Edge Switches](#a-configure-edge-switches)
         * [i. VLAN Databases](#i-vlan-databases)
-        * [ii. Configure VLAN Port Assignments (via terminal)](#ii-configure-vlan-port-assignments-via-terminal
+        * [ii. Configure VLAN Port Assignments via terminal](#ii-configure-vlan-port-assignments-via-terminal
       * [b. Configure End Devices](##b-configure-end-devices)
         * [i. Assign FacStaff PC's IP's from VLAN 100](#i-assign-facstaff-pcs-ips-from-vlan-100-make-sure-netmask-and-gateway-are-correct)
          * [ii. Assign Student PC's IP's from VLAN 110](#ii-assign-student-pcs-ips-from-vlan-110)
@@ -59,7 +59,7 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
       * Add 100 (FacStaff) and 110 (Student) to all
       * Add 130 (StuLab1) to East-Edge-02 and 140 (StuLab2) to West0Edge-02
       * <img width="415" height="245" alt="image" src="https://github.com/user-attachments/assets/7abfa5c7-4a97-4b7a-90b1-b66c93f73b19" />
-    * #### ii. Configure VLAN Port Assignments (via terminal)
+    * #### ii. Configure VLAN Port Assignments via terminal
       * All edge switches assigned VLAN 100 (FacStaff) on ports 4-12 
         * `enable`
         * `config t` to configure terminal
