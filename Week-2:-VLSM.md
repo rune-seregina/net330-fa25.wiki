@@ -8,7 +8,7 @@
     * [2. Subnetting in Packet Tracer](#2-subnetting-in-packet-tracer)
       * [a. Configure Edge Switches](#a-configure-edge-switches)
         * [i. VLAN Databases](#i-vlan-databases)
-        * [ii. Configure VLAN Port Assignments via terminal](#ii-configure-vlan-port-assignments-via-terminal
+        * [ii. Configure VLAN Port Assignments via terminal](#ii-configure-vlan-port-assignments-via-terminal)
       * [b. Configure End Devices](##b-configure-end-devices)
         * [i. Assign FacStaff PC's IP's from VLAN 100](#i-assign-facstaff-pcs-ips-from-vlan-100-make-sure-netmask-and-gateway-are-correct)
          * [ii. Assign Student PC's IP's from VLAN 110](#ii-assign-student-pcs-ips-from-vlan-110)
