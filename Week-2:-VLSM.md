@@ -4,16 +4,18 @@
 
 * Technical Content
   * [Lab 2-1](#lab-2-1)
+    * 
 
 * Conclusion
   * [Reflection](#reflection)
 ***
 ### Resources & Guides
 * [Subnetting/VLSM table](https://github.com/rune-seregina/net-150-sp24/wiki/Net-150-Lecture-Notes#subnetting-table)
-* Cisco Router command modes: https://www.netwrix.com/cisco-commands-cheat-sheet.html
+* Cisco Router command modes: 
+  * https://www.netwrix.com/cisco-commands-cheat-sheet.html
 ***
 #### Lab 2-1
-* 1. Design Addressing
+* #### 1. Design Addressing
   * 10.x.0.0/16 where x is the number of the day you were born. **My birthday is 4/17, so my network is 10.17.0.0/16**
   * Complete the following table
 <br></br>
@@ -28,14 +30,14 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
 130 | StuLab1 | 35 | 10.17.12.0  | /26 | 10.17.12.1/26  | 10.17.12.62/26
 140 | StuLab2 | 35 | 10.17.12.64  | /26  | 10.17.12.65/26  | 10.17.4.126/26
 
-* 2. Subnetting in Packet Tracer
+* #### 2. Subnetting in Packet Tracer
   * a. Configure Edge Switches
     * i. VLAN Databases
       * Click on Switch > Config VLAN Database
       * Add 100 (FacStaff) and 110 (Student) to all
       * Add 130 (StuLab1) to East-Edge-02 and 140 (StuLab2) to West0Edge-02
       * <img width="415" height="245" alt="image" src="https://github.com/user-attachments/assets/7abfa5c7-4a97-4b7a-90b1-b66c93f73b19" />
-    * ii. Configure VLAN Port Assignments (via terminal)
+    * #### ii. Configure VLAN Port Assignments (via terminal)
       * All edge switches assigned VLAN 100 (FacStaff) on ports 4-12 
         * `enable`
         * `config t` to configure terminal
@@ -50,8 +52,8 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
       * West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
         * `interface range FastEthernet 0/21-24`
         * `switchport access vlan 140`
-  * b. Configure End Device
-    * i. Assign FacStaff PC's IP's from VLAN 100 (make sure netmask and gateway are correct)
+  * #### b. Configure End Device
+    * #### i. Assign FacStaff PC's IP's from VLAN 100 (make sure netmask and gateway are correct)
       * FacStaff-01 = 10.17.11.2/24
       * FacStaff-02 = 10.17.11.3/24
       * FacStaff-03 = 10.17.11.4/24
@@ -59,7 +61,7 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
       * FacStaff-05 = 10.17.11.6/24
       * FacStaff-06 = 10.17.11.7/24
         * Default Gateway: 10.17.11.1/24
-    * ii. Assign Student PC's IP's from VLAN 110
+    * #### ii. Assign Student PC's IP's from VLAN 110
       * Student-01 = 10.17.8.2/23
       * Student-02 = 10.17.8.3/23
       * Student-03 = 10.17.8.4/23
@@ -67,13 +69,13 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
       * Student-05 = 10.17.8.6/23
       * Student-06 = 10.17.8.7/23
         * Default Gateway: 10.17.11.8.1/23
-    * iii. Assign Lab PC's appropriate IP's
+    * #### iii. Assign Lab PC's appropriate IP's
       * Lab1-01 = 10.17.12.2/26
       * Lab1-02 = 10.17.12.3/26
         * Default Gateway: 10.17.12.1/26
       * Lab2-01 = 10.17.12.66/26
         * Default Gateway: 10.17.12.65/26
-  * c. Connect Devices to the correct VLAN Ports (Copper Straight-Through)
+  * #### c. Connect Devices to the correct VLAN Ports (Copper Straight-Through)
     * East-Edge-01
       * VLAN 100: FE0/4-12
         * FacStaff-01 = FE0/4
@@ -122,36 +124,36 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
       * <img width="360" height="336" alt="image" src="https://github.com/user-attachments/assets/a5731069-ec10-4c66-952e-94c32d3e127c" />
 
 
-  * d. Ping Test 1 - same-network devices connected via switch
+  * #### d. Ping Test 1 - same-network devices connected via switch
     * FacStaff01 <--> FacStaff02
       * <img width="453" height="222" alt="image" src="https://github.com/user-attachments/assets/97140734-42e2-43d7-9be6-055acfb13fd9" />
     * Student01 <--> Student-02
       * <img width="475" height="217" alt="image" src="https://github.com/user-attachments/assets/de0c5561-209a-42f4-8856-2a76b4c21215" />
     * Lab1-01 <--> Lab1-02
       * <img width="468" height="217" alt="image" src="https://github.com/user-attachments/assets/2bde10d4-e412-4980-a807-fe18f273d262" />
-  * e. Configure Trunking
-    * i. VLAN Databases for Core Switches
+  * #### e. Configure Trunking
+    * #### i. VLAN Databases for Core Switches
       * Click on Switch > Config VLAN Database
       * Add 100 (FacStaff), 110 (Student), 130 (StuLab1), and 140 (StuLab2)
-    * ii. FE0/1 and FE0/2 as trunk ports on core switches
+    * #### ii. FE0/1 and FE0/2 as trunk ports on core switches
       * East-Core-Switch-01:
         * FE0/1 = East-Edge-01, VLANS 100, 110
         * FE0/2 = East-Edge-01, VLANS 100, 110, 130
       * West-Core-Switch-01:
         * FE0/1 = West-Edge-01, VLANS 100, 110
         * FE0/2 = West-Edge-02, VLANS 100, 110, 140
-    * iii. FE0/1 as trunk port on edge switches
+    * #### iii. FE0/1 as trunk port on edge switches
       * East-Edge-01: VLANS 100, 110
       * East-Edge-02: VLANS 100, 110, 130
       * West-Edge-01: VLANS 100, 110
       * West-Edge-02: VLANS 100, 110, 140
-    * iv. connecting edge and core switches
+    * #### iv. connecting edge and core switches
       * use cross-over cables
       * East-Core-Switch-01
         * <img width="344" height="221" alt="image" src="https://github.com/user-attachments/assets/97426dbb-8367-4569-9e16-564126757ce0" />
       * West-Core-Switch-02
         * <img width="361" height="243" alt="image" src="https://github.com/user-attachments/assets/810896f7-712b-4ad0-821c-70dbdb9de430" />
-  * f. Ping Test 2 - devices on the same VLAN but different switches can ping
+  * #### f. Ping Test 2 - devices on the same VLAN but different switches can ping
     * FacStaff-01 <--> FacStaff-03
       * <img width="463" height="214" alt="image" src="https://github.com/user-attachments/assets/ca3cd52b-3eaa-43e9-97a7-527c0802a589" />
     * FacStaff-05 <--> FacStaff-06
@@ -160,12 +162,12 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
       * <img width="454" height="223" alt="image" src="https://github.com/user-attachments/assets/35eab9bd-fa6f-4a1d-b378-3642b36eb76a" />
     * Student-05 <--> Student-06
       * <img width="473" height="224" alt="image" src="https://github.com/user-attachments/assets/6f105ff6-3d8d-44fb-917e-a305bfad1244" />
-  * g. Routing
-    * i. East-Core-Switch-01 will be the router - enable routing
+  * #### g. Routing
+    * #### i. East-Core-Switch-01 will be the router - enable routing
       * `enable`
       * `config t`
       * `ip routing`
-    * ii. routing VLANS to router IPs
+    * #### ii. routing VLANS to router IPs
       * VLAN 100: 10.17.11.1/24
         * `interface vlan 100`
         * `ip address 10.17.11.1 255.255.255.0`
@@ -178,17 +180,17 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
       * VLAN 140: 10.17.12.65/26
         * `interface vlan 140`
         * `ip address 10.17.12.65 255.255.255.192`
-  * h. Ping Test 3 - devices can ping across VLANs in East
+  * #### h. Ping Test 3 - devices can ping across VLANs in East
     * FacStaff-02 <--> Lab1-01
       * <img width="462" height="226" alt="image" src="https://github.com/user-attachments/assets/115bcb96-c3c0-496b-af43-2745ec56df5f" />
     * Student-01 <--> FacStaff-04
       * <img width="477" height="219" alt="image" src="https://github.com/user-attachments/assets/0f71f053-7259-4465-a3fe-76c89048a50b" />
     * Student-01 <--> Lab1-02
       * <img width="470" height="224" alt="image" src="https://github.com/user-attachments/assets/75b0d5b5-4968-4375-8704-31a37ef786df" />
-  * i. East-West Trunk
+  * #### i. East-West Trunk
     * Configure GE0/1 on both core switches to trunk for all VLANs
     * Copper Crossover to connect two switches
-  * h. Ping Test 4 - all devices
+  * #### h. Ping Test 4 - all devices
     * FacStaff0-5 <--> Student-06
       * <img width="470" height="226" alt="image" src="https://github.com/user-attachments/assets/dd40bf54-27af-4593-b64f-36776d9ae02c" />
     * Student-05 <--> Lab2-01
@@ -203,7 +205,7 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
       * <img width="477" height="220" alt="image" src="https://github.com/user-attachments/assets/f9ab70a2-68b4-44d4-bc06-0d25c42523b1" />
     * Lab1-01 <--> Lab2-02
        * <img width="469" height="222" alt="image" src="https://github.com/user-attachments/assets/99ceb767-eb54-433f-9433-57a77e59516e" />
-* Packet Tracer File: https://drive.google.com/file/d/1rHRiRinSOQHUOZgtRck1HON31QVQHgRn/view?usp=sharing
+* #### Packet Tracer File: https://drive.google.com/file/d/1rHRiRinSOQHUOZgtRck1HON31QVQHgRn/view?usp=sharing
 ***
 #### **Reflection**
 I love packet tracer :)
