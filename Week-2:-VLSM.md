@@ -63,6 +63,17 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
       * Add 100 (FacStaff) and 110 (Student) to all
       * Add 130 (StuLab1) to East-Edge-02 and 140 (StuLab2) to West0Edge-02
       * <img width="415" height="245" alt="image" src="https://github.com/user-attachments/assets/7abfa5c7-4a97-4b7a-90b1-b66c93f73b19" />
+      * #### VLAN Databases - IOS CLI Commands
+```
+conf t
+ vlan 100
+  name FacStaff
+ exit
+ vlan 110
+  name Student
+ exit
+end
+```
     * #### ii. Configure VLAN Port Assignments via terminal
       * All edge switches assigned VLAN 100 (FacStaff) on ports 4-12 
         * `enable`
