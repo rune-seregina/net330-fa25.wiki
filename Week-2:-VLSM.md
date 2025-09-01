@@ -64,16 +64,12 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
       * Add 130 (StuLab1) to East-Edge-02 and 140 (StuLab2) to West0Edge-02
       * <img width="415" height="245" alt="image" src="https://github.com/user-attachments/assets/7abfa5c7-4a97-4b7a-90b1-b66c93f73b19" />
       * #### VLAN Databases - IOS CLI Commands
-```
-conf t
- vlan 100
-  name FacStaff
- exit
- vlan 110
-  name Student
- exit
-end
-```
+        * `conf t`
+        * `vlan 100`
+        * `name FacStaff`
+        * `exit`
+        * `vlan 110`
+        * `name Student`
     * #### ii. Configure VLAN Port Assignments via terminal
       * All edge switches assigned VLAN 100 (FacStaff) on ports 4-12 
         * `enable`
@@ -184,6 +180,11 @@ end
       * East-Edge-02: VLANS 100, 110, 130
       * West-Edge-01: VLANS 100, 110
       * West-Edge-02: VLANS 100, 110, 140
+      * #### Trunk Ports - IOS CLI Commands
+        * `conf t`
+        * `interface fastEthernet 0/1`
+        * `switchport mode trunk`
+        * `switchport trunk allowed vlan 1,100,110,130,140` (pick the ones that apply)
     * #### iv. connecting edge and core switches
       * use cross-over cables
       * East-Core-Switch-01
