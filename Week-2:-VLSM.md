@@ -36,6 +36,8 @@
 * [Subnetting/VLSM table](https://github.com/rune-seregina/net-150-sp24/wiki/Net-150-Lecture-Notes#subnetting-table)
 * Cisco Router command modes: 
   * https://www.netwrix.com/cisco-commands-cheat-sheet.html
+* Subnetting Calculator
+  * https://www.calculator.net/ip-subnet-calculator.html
 ***
 #### Lab 2-1
 * #### 1. Design Addressing
@@ -230,6 +232,40 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
        * <img width="469" height="222" alt="image" src="https://github.com/user-attachments/assets/99ceb767-eb54-433f-9433-57a77e59516e" />
 * #### 3. Packet Tracer File: 
   * https://drive.google.com/file/d/1rHRiRinSOQHUOZgtRck1HON31QVQHgRn/view?usp=sharing
+***
+#### Tech Journal Deliverables
+  * #### Commands to navigate different modes on a Cisco Switch/Router (enable, config t...) and how you know what mode you are in
+    * IOS Command Heirarchy:
+      * USER EXEC
+        * Router>
+        * Commands Like:
+          * ping
+          * show
+          * enable
+      * PRIVELEGED EXEC
+        * Router#
+        * Commands Like:
+          * reload
+          * configure
+      * GLOBAL CONFIG
+        * Router(config)#
+        * Commands Like:
+          * hostname
+          * ip route
+        * INTERFACE CONFIG
+          * Router(config-if)#
+          * Commands Like:
+            * ip address
+            * encapsulation
+        * ROUTER CONFIG
+          * Router(config-router)#
+          * Commands Like:
+            * network
+            * version
+    * Commands to switch modes
+      * `enable` to go from user exec (>) to privileged exec (#)
+      * `configure terminal` (`conf t` for short) to go from privileged exec (#) to global config (config)#)
+      * `interface <interface-name>` to go to a specific interface config mode
 ***
 #### **Reflection**
 I love packet tracer :)
