@@ -27,7 +27,8 @@
       * [h. Ping Test 3](#h-ping-test-3---devices-can-ping-across-vlans-in-east)
       * [i. East-West Trunk](#i-east-west-trunk)
       * [j. Ping Test 4](#j-ping-test-4---all-devices)
-    3. [Packet Tracer File](#3-packet-tracer-file)
+    * [3. Packet Tracer File](#3-packet-tracer-file)
+* Tech Journal Deliverables
 * Conclusion
   * [Reflection](#reflection)
 ***
