@@ -29,6 +29,7 @@
       * [j. Ping Test 4](#j-ping-test-4---all-devices)
     * [3. Packet Tracer File](#3-packet-tracer-file)
 * Tech Journal Deliverables
+  * [Navigating Modes on Cisco Switch](#commands-to-navigate-different-modes-on-a-cisco-switchrouter-enable-config-t-and-how-you-know-what-mode-you-are-in)
 * Conclusion
   * [Reflection](#reflection)
 ***
@@ -233,7 +234,7 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
 * #### 3. Packet Tracer File: 
   * https://drive.google.com/file/d/1rHRiRinSOQHUOZgtRck1HON31QVQHgRn/view?usp=sharing
 ***
-#### Tech Journal Deliverables
+**Tech Journal Deliverables** <br></br>
   * #### Commands to navigate different modes on a Cisco Switch/Router (enable, config t...) and how you know what mode you are in
     * IOS Command Heirarchy:
       * USER EXEC
