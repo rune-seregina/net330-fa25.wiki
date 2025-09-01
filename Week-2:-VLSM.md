@@ -30,6 +30,9 @@
     * [3. Packet Tracer File](#3-packet-tracer-file)
 * Tech Journal Deliverables
   * [Navigating Modes on Cisco Switch](#commands-to-navigate-different-modes-on-a-cisco-switchrouter-enable-config-t-and-how-you-know-what-mode-you-are-in)
+  * [Commands to Create VLANs on Switch](#commands-to-create-vlans-on-switch)
+  * [Setting Access and Trunk Ports on Switch](#setting-access-and-trunk-ports-on-switch)
+  * [Configure Interfaces in Ranges](#configure-interfaces-in-ranges)
 * Conclusion
   * [Reflection](#reflection)
 ***
@@ -39,6 +42,7 @@
   * https://www.netwrix.com/cisco-commands-cheat-sheet.html
 * Subnetting Calculator
   * https://www.calculator.net/ip-subnet-calculator.html
+  * used to double check subnetting table!
 ***
 #### Lab 2-1
 * #### 1. Design Addressing
@@ -279,6 +283,12 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
       * `enable` to go from user exec (>) to privileged exec (#)
       * `configure terminal` (`conf t` for short) to go from privileged exec (#) to global config (config)#)
       * `interface <interface-name>` to go to a specific interface config mode
+  * #### Commands to create VLANS on switch
+    * [VLAN Databases - IOS CLI Commands](#vlan-databases---ios-cli-commands)
+  * #### Setting access and trunk ports on switch
+    * [Trunk Ports - IOS CLI Commands](#trunk-ports---ios-cli-commands)
+  * #### Configure interfaces in "ranges"
+    * [Configure VLAN Port Assignments in Ranges](#ii-configure-vlan-port-assignments-via-terminal)
 ***
 #### **Reflection**
-I love packet tracer :)
+This was a muuuch needed subnetting review but I had some good notes from NET-150 that made it a breeze. I added a couple columns to my table to make it easier on my brain, which helped. A lot of the Packet Tracer steps were intuitive and I didn't need to use outside sources, but some things like trunking VLANs I also relied on my old labs to help me do and took some brainstorming to imagine how it might work. I luckily had no troubleshooting in this lab as everything worked pretty smoothly when it came to ping tests.
