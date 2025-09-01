@@ -54,6 +54,56 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
     * i. Assign FacStaff PC's IP's from VLAN 100 (make sure netmask and gateway are correct)
       * FacStaff-01 = 10.17.11.2/24
       * FacStaff-02 = 10.17.11.3/24
+      * FacStaff-03 = 10.17.11.4/24
+      * FacStaff-04 = 10.17.11.5/24
+      * FacStaff-05 = 10.17.11.6/24
+      * FacStaff-06 = 10.17.11.7/24
+        * Default Gateway: 10.17.11.1/24
+    * ii. Assign Student PC's IP's from VLAN 110
+      * Student-01 = 10.17.8.2/23
+      * Student-02 = 10.17.8.3/23
+      * Student-03 = 10.17.8.4/23
+      * Student-04 = 10.17.8.5/23
+      * Student-05 = 10.17.8.6/23
+      * Student-06 = 10.17.8.7/23
+        * Default Gateway: 10.17.11.8.1/23
+    * iii. Assign Lab PC's appropriate IP's
+      * Lab1-01 = 10.17.12.2/26
+      * Lab1-02 = 10.17.12.3/26
+        * Default Gateway: 10.17.12.1/26
+      * Lab2-01 = 10.17.12.66/26
+        * Default Gateway: 10.17.12.65/26
+  * c. Connect Devices to the correct VLAN Ports (Copper Straight-Through)
+    * East-Edge-01
+      * VLAN 100: FE0/4-12
+        * FacStaff-01 = FE0/4
+        * FacStaff-02 = FE0/5
+      * VLAN 110: FE0/13-20
+        * Student-01 = FE0/13
+        * Student-02 = FE0/14
+    * East-Edge-02
+      * VLAN 100: FE0/4-12
+        * FacStaff-03 = FE0/4
+        * FacStaff-04 = FE0/5
+      * VLAN 110: FE0/13-20
+        * Student-03 = FE0/13
+        * Student-04 = FE0/14
+      * VLAN 130: FE0/21-24
+        * Lab1-01 = FE0/21
+        * Lab1-02 = FE0/22
+    * West-Edge-01
+      * VLAN 100: FE0/4-12
+        * FacStaff-05 = FE0/4
+      * VLAN 110: FE0/13-20
+        * Student-05 = FE0/13
+    * West-Edge-02
+      * VLAN 100: FE0/4-12
+        * FacStaff-06 = FE0/4
+      * VLAN 110: FE0/13-20
+        * Student-06 = FE0/13
+      * VLAN 130: FE0/21-24
+        * Lab2-01 = FE0/21
+  
 ***
 #### **Reflection**
 I had a lot of fun getting both un-rusty in Packet Tracer basics and making a simple hardware network for the first time!
