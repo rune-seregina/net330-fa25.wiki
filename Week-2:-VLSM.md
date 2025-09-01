@@ -122,15 +122,88 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
       * <img width="360" height="336" alt="image" src="https://github.com/user-attachments/assets/a5731069-ec10-4c66-952e-94c32d3e127c" />
 
 
-  * d. Ping Tests - same-network devices connected via switch
+  * d. Ping Test 1 - same-network devices connected via switch
     * FacStaff01 <--> FacStaff02
       * <img width="453" height="222" alt="image" src="https://github.com/user-attachments/assets/97140734-42e2-43d7-9be6-055acfb13fd9" />
     * Student01 <--> Student-02
       * <img width="475" height="217" alt="image" src="https://github.com/user-attachments/assets/de0c5561-209a-42f4-8856-2a76b4c21215" />
     * Lab1-01 <--> Lab1-02
       * <img width="468" height="217" alt="image" src="https://github.com/user-attachments/assets/2bde10d4-e412-4980-a807-fe18f273d262" />
-
-
+  * e. Configure Trunking
+    * i. VLAN Databases for Core Switches
+      * Click on Switch > Config VLAN Database
+      * Add 100 (FacStaff), 110 (Student), 130 (StuLab1), and 140 (StuLab2)
+    * ii. FE0/1 and FE0/2 as trunk ports on core switches
+      * East-Core-Switch-01:
+        * FE0/1 = East-Edge-01, VLANS 100, 110
+        * FE0/2 = East-Edge-01, VLANS 100, 110, 130
+      * West-Core-Switch-01:
+        * FE0/1 = West-Edge-01, VLANS 100, 110
+        * FE0/2 = West-Edge-02, VLANS 100, 110, 140
+    * iii. FE0/1 as trunk port on edge switches
+      * East-Edge-01: VLANS 100, 110
+      * East-Edge-02: VLANS 100, 110, 130
+      * West-Edge-01: VLANS 100, 110
+      * West-Edge-02: VLANS 100, 110, 140
+    * iv. connecting edge and core switches
+      * use cross-over cables
+      * East-Core-Switch-01
+        * <img width="344" height="221" alt="image" src="https://github.com/user-attachments/assets/97426dbb-8367-4569-9e16-564126757ce0" />
+      * West-Core-Switch-02
+        * <img width="361" height="243" alt="image" src="https://github.com/user-attachments/assets/810896f7-712b-4ad0-821c-70dbdb9de430" />
+  * f. Ping Test 2 - devices on the same VLAN but different switches can ping
+    * FacStaff-01 <--> FacStaff-03
+      * <img width="463" height="214" alt="image" src="https://github.com/user-attachments/assets/ca3cd52b-3eaa-43e9-97a7-527c0802a589" />
+    * FacStaff-05 <--> FacStaff-06
+      * <img width="463" height="217" alt="image" src="https://github.com/user-attachments/assets/cc2a1fa3-fd88-41eb-9c9a-04275afc8303" />
+    * Student-02 <--> Student-04
+      * <img width="454" height="223" alt="image" src="https://github.com/user-attachments/assets/35eab9bd-fa6f-4a1d-b378-3642b36eb76a" />
+    * Student-05 <--> Student-06
+      * <img width="473" height="224" alt="image" src="https://github.com/user-attachments/assets/6f105ff6-3d8d-44fb-917e-a305bfad1244" />
+  * g. Routing
+    * i. East-Core-Switch-01 will be the router - enable routing
+      * `enable`
+      * `config t`
+      * `ip routing`
+    * ii. routing VLANS to router IPs
+      * VLAN 100: 10.17.11.1/24
+        * `interface vlan 100`
+        * `ip address 10.17.11.1 255.255.255.0`
+      * VLAN 110: 10.17.8.1/23
+        * `interface vlan 110`
+        * `ip address 10.17.8.1 255.255.254.0`
+      * VLAN 130: 10.17.12.1/26
+        * `interface vlan 130`
+        * `ip address 10.17.12.1 255.255.255.192`
+      * VLAN 140: 10.17.12.65/26
+        * `interface vlan 140`
+        * `ip address 10.17.12.65 255.255.255.192`
+  * h. Ping Test 3 - devices can ping across VLANs in East
+    * FacStaff-02 <--> Lab1-01
+      * <img width="462" height="226" alt="image" src="https://github.com/user-attachments/assets/115bcb96-c3c0-496b-af43-2745ec56df5f" />
+    * Student-01 <--> FacStaff-04
+      * <img width="477" height="219" alt="image" src="https://github.com/user-attachments/assets/0f71f053-7259-4465-a3fe-76c89048a50b" />
+    * Student-01 <--> Lab1-02
+      * <img width="470" height="224" alt="image" src="https://github.com/user-attachments/assets/75b0d5b5-4968-4375-8704-31a37ef786df" />
+  * i. East-West Trunk
+    * Configure GE0/1 on both core switches to trunk for all VLANs
+    * Copper Crossover to connect two switches
+  * h. Ping Test 4 - all devices
+    * FacStaff0-5 <--> Student-06
+      * <img width="470" height="226" alt="image" src="https://github.com/user-attachments/assets/dd40bf54-27af-4593-b64f-36776d9ae02c" />
+    * Student-05 <--> Lab2-01
+      * <img width="478" height="220" alt="image" src="https://github.com/user-attachments/assets/d35efc90-f12c-4be5-a879-7624b46b8929" />
+    * FacStaff-03 <--> Student-6
+      * <img width="475" height="222" alt="image" src="https://github.com/user-attachments/assets/dadbc7c3-3a06-417a-bea0-fc3c1a781e9f" />
+    * FacStaff-01 <--> Lab2-01
+      * <img width="466" height="224" alt="image" src="https://github.com/user-attachments/assets/b8a57e84-2fad-4a5f-98c6-43813de5871a" />
+    * Lab1-01 <--> FacStaff-05
+      * <img width="468" height="226" alt="image" src="https://github.com/user-attachments/assets/8edb5451-8e12-41ab-8a22-b900d19999ad" />
+    * Lab1-02 <--> Student-06
+      * <img width="477" height="220" alt="image" src="https://github.com/user-attachments/assets/f9ab70a2-68b4-44d4-bc06-0d25c42523b1" />
+    * Lab1-01 <--> Lab2-02
+       * <img width="469" height="222" alt="image" src="https://github.com/user-attachments/assets/99ceb767-eb54-433f-9433-57a77e59516e" />
+* Packet Tracer File: https://drive.google.com/file/d/1rHRiRinSOQHUOZgtRck1HON31QVQHgRn/view?usp=sharing
 ***
 #### **Reflection**
-I had a lot of fun getting both un-rusty in Packet Tracer basics and making a simple hardware network for the first time!
+I love packet tracer :)
