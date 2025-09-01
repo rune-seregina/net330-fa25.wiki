@@ -4,8 +4,30 @@
 
 * Technical Content
   * [Lab 2-1](#lab-2-1)
-    * 
-
+    * [1. Design Addressing](#1-design-addressing)
+    * [2. Subnetting in Packet Tracer](#2-subnetting-in-packet-tracer)
+      * [a. Configure Edge Switches](#a-configure-edge-switches)
+        * [i. VLAN Databases](#i-vlan-databases)
+        * [ii. Configure VLAN Port Assignments (via terminal)](#ii-configure-vlan-port-assignments-via-terminal
+      * [b. Configure End Devices](##b-configure-end-devices)
+        * [i. Assign FacStaff PC's IP's from VLAN 100](#i-assign-facstaff-pcs-ips-from-vlan-100-make-sure-netmask-and-gateway-are-correct)
+         * [ii. Assign Student PC's IP's from VLAN 110](#ii-assign-student-pcs-ips-from-vlan-110)
+         * [iii. Assign Lab PC's appropriate IP's](#iii-assign-lab-pcs-appropriate-ips)
+      * [c. Connect Devices to the correct VLAN Ports](#c-connect-devices-to-the-correct-vlan-ports-copper-straight-through)
+      * [d. Ping Test 1](d-ping-test-1---same-network-devices-connected-via-switch)
+      * [e. Configure Trunking](#e-configure-trunking)
+        * [i. VLAN Databases for Core Switches](#i-vlan-databases-for-core-switches)
+        * [ii. FE0/1 and FE0/2 as trunk ports on core switches](#ii-fe01-and-fe02-as-trunk-ports-on-core-switches)
+        * [iii. FE0/1 as trunk port on edge switches](#iii-fe01-as-trunk-port-on-edge-switches)
+        * [iv. connecting edge and core switches](#iv-connecting-edge-and-core-switches)
+      * [f. Ping Test 2](#f-ping-test-2---devices-on-the-same-vlan-but-different-switches-can-ping)
+      * [g. Routing](#g-routing)
+        * [i. East-Core-Switch-01 - enable routing](#i-east-core-switch-01-will-be-the-router---enable-routing)
+        * [ii. routing VLANS to router IPs](#ii-routing-vlans-to-router-ips)
+      * [h. Ping Test 3](#h-ping-test-3---devices-can-ping-across-vlans-in-east)
+      * [i. East-West Trunk](#i-east-west-trunk)
+      * [j. Ping Test 4](#j-ping-test-4---all-devices]
+    3. [Packet Tracer File](#3-packet-tracer-file)
 * Conclusion
   * [Reflection](#reflection)
 ***
@@ -31,8 +53,8 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
 140 | StuLab2 | 35 | 10.17.12.64  | /26  | 10.17.12.65/26  | 10.17.4.126/26
 
 * #### 2. Subnetting in Packet Tracer
-  * a. Configure Edge Switches
-    * i. VLAN Databases
+  * #### a. Configure Edge Switches
+    * #### i. VLAN Databases
       * Click on Switch > Config VLAN Database
       * Add 100 (FacStaff) and 110 (Student) to all
       * Add 130 (StuLab1) to East-Edge-02 and 140 (StuLab2) to West0Edge-02
@@ -52,7 +74,7 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
       * West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
         * `interface range FastEthernet 0/21-24`
         * `switchport access vlan 140`
-  * #### b. Configure End Device
+  * #### b. Configure End Devices
     * #### i. Assign FacStaff PC's IP's from VLAN 100 (make sure netmask and gateway are correct)
       * FacStaff-01 = 10.17.11.2/24
       * FacStaff-02 = 10.17.11.3/24
@@ -180,7 +202,7 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
       * VLAN 140: 10.17.12.65/26
         * `interface vlan 140`
         * `ip address 10.17.12.65 255.255.255.192`
-  * #### h. Ping Test 3 - devices can ping across VLANs in East
+  * #### j. Ping Test 3 - devices can ping across VLANs in East
     * FacStaff-02 <--> Lab1-01
       * <img width="462" height="226" alt="image" src="https://github.com/user-attachments/assets/115bcb96-c3c0-496b-af43-2745ec56df5f" />
     * Student-01 <--> FacStaff-04
@@ -205,7 +227,8 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
       * <img width="477" height="220" alt="image" src="https://github.com/user-attachments/assets/f9ab70a2-68b4-44d4-bc06-0d25c42523b1" />
     * Lab1-01 <--> Lab2-02
        * <img width="469" height="222" alt="image" src="https://github.com/user-attachments/assets/99ceb767-eb54-433f-9433-57a77e59516e" />
-* #### Packet Tracer File: https://drive.google.com/file/d/1rHRiRinSOQHUOZgtRck1HON31QVQHgRn/view?usp=sharing
+* #### 3. Packet Tracer File: 
+  * https://drive.google.com/file/d/1rHRiRinSOQHUOZgtRck1HON31QVQHgRn/view?usp=sharing
 ***
 #### **Reflection**
 I love packet tracer :)
