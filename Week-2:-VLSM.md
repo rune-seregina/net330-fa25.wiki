@@ -81,6 +81,11 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
       * VLAN 110: FE0/13-20
         * Student-01 = FE0/13
         * Student-02 = FE0/14
+<br></br>
+
+      * <img width="257" height="393" alt="image" src="https://github.com/user-attachments/assets/ce88715c-ce85-4476-8b99-695f5dc0f429" />
+
+
     * East-Edge-02
       * VLAN 100: FE0/4-12
         * FacStaff-03 = FE0/4
@@ -91,11 +96,21 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
       * VLAN 130: FE0/21-24
         * Lab1-01 = FE0/21
         * Lab1-02 = FE0/22
+<br></br>
+
+      * <img width="337" height="383" alt="image" src="https://github.com/user-attachments/assets/aa84095e-76a0-4c0e-940c-3ed44606a6bd" />
+
+
     * West-Edge-01
       * VLAN 100: FE0/4-12
         * FacStaff-05 = FE0/4
       * VLAN 110: FE0/13-20
         * Student-05 = FE0/13
+<br>/br>
+
+      * <img width="296" height="351" alt="image" src="https://github.com/user-attachments/assets/1c23a565-edd6-412b-b6e3-cf3c4ca4b905" />
+
+
     * West-Edge-02
       * VLAN 100: FE0/4-12
         * FacStaff-06 = FE0/4
@@ -103,7 +118,8 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
         * Student-06 = FE0/13
       * VLAN 130: FE0/21-24
         * Lab2-01 = FE0/21
-  
+<br></br>
+      * <img width="360" height="336" alt="image" src="https://github.com/user-attachments/assets/a5731069-ec10-4c66-952e-94c32d3e127c" />
 ***
 #### **Reflection**
 I had a lot of fun getting both un-rusty in Packet Tracer basics and making a simple hardware network for the first time!
