@@ -120,6 +120,17 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address | Last Usab
         * Lab2-01 = FE0/21
 <br></br>
       * <img width="360" height="336" alt="image" src="https://github.com/user-attachments/assets/a5731069-ec10-4c66-952e-94c32d3e127c" />
+
+
+  * d. Ping Tests - same-network devices connected via switch
+    * FacStaff01 <--> FacStaff02
+      * <img width="453" height="222" alt="image" src="https://github.com/user-attachments/assets/97140734-42e2-43d7-9be6-055acfb13fd9" />
+    * Student01 <--> Student-02
+      * <img width="475" height="217" alt="image" src="https://github.com/user-attachments/assets/de0c5561-209a-42f4-8856-2a76b4c21215" />
+    * Lab1-01 <--> Lab1-02
+      * <img width="468" height="217" alt="image" src="https://github.com/user-attachments/assets/2bde10d4-e412-4980-a807-fe18f273d262" />
+
+
 ***
 #### **Reflection**
 I had a lot of fun getting both un-rusty in Packet Tracer basics and making a simple hardware network for the first time!
