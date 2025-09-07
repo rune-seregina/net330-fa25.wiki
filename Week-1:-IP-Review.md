@@ -11,7 +11,7 @@
   * [10.2](#10.2)
   * [10.2](#10.3)
   * [10.6](#10.2)
-  * [10.9.1-5](#10.91.-5)
+  * [10.9.1-5](#10.9.1.-5)
 
 * Conclusion
   * [Reflection](#reflection)
@@ -104,6 +104,44 @@
   * packets from the same source-dest. pair can take different paths/aririve out of order
   * forwarding tables map dest. IP address ranges to router interfaces
   * small networks can configure routes manually (static routing)
+#### 10.6
+  * IPv4 version number: 0100
+  * header length 4 bits, number of 32-bit words in the header
+  * without options, header length is 20 bytes
+  * Type of Service, 8 bits, used to prioritize traffic
+  * total length, 16 bits (header+data)
+  * id & flags are used for fragmentation control
+  * fragment offset indicates fragment position for reassembly 
+  * TTL indicates max hops allowed
+  * header checksum for error detection in header
+  * options field includes source/dest address, route, route record, security concerns
+#### 10.9.1.-5
+* IP Address Basics:
+  * written as a 4 byte decimal (131.204.1.1) but processed in binary (10000011 11001100 00000001 00000001)
+  * Each interface/NIC has one MAC address and one IP address
+  * hosts = 1 interface, routers = at least 2 interfaces, servers may have multiple interfaces
+* Subnet/host parts
+  * subnet (network) part is the higher-order bits as directed by the subnet mask
+  * host id is the lower-order bits
+  * gateways usually use host ID = 1
+  * net ID and broadcast ID are reserved
+* IP Address Classes
+  * Class A: 1 byte network ID (18.0.0.0)
+  * Class B: 2 byte network ID (131.204.0.0)
+  * Class C: 3-byte network ID
+  * Class D: Multicast (244.0.0.0 - 239.255.255.255.255)
+  * Special Addresses:
+    * 127.0.0.0/8 - loopback
+    * 0.0.0.0 - default route / any IP
+    * Private IPs
+      * Class A: 10.0.0.0 - 10.255.255.255
+      * Class B: 172.16.0.0 - 172.31.255.255
+      * Class C: 192.168.0.0 - 192.168.255.255
+ * NAT
+  * solves IPv4 shortage by allowing many private IPs to share one public IP and translates between private and public addresses
+* CIDR (Classless Inter-Domain Routing)
+  * solves inefficiency of Class A/B/C
+  * reduces routing table size
 ***
 #### **Reflection**
 I had a lot of fun getting both un-rusty in Packet Tracer basics and making a simple hardware network for the first time!
