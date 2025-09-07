@@ -8,6 +8,10 @@
 
 * Reading Notes
   * [10.1](#10.1)
+  * [10.2](#10.2)
+  * [10.2](#10.3)
+  * [10.6](#10.2)
+  * [10.9.1-5](#10.91.-5)
 
 * Conclusion
   * [Reflection](#reflection)
@@ -80,11 +84,26 @@
 * Deliverable 1: screenshot of successful ping from server (3.2) to workstation (1.2)
   * <img width="692" height="284" alt="image" src="https://github.com/user-attachments/assets/3e502fbe-11c8-4e75-aa91-b2f834a528ee" />
 ***
-#### **10.1**
+#### 10.1
 * Network Layer Overview
 * Router + switch = network + link layer
   * how would one table contain every host on the internet?
   * divide & conquer via interior and exterior gateway
+* Network layer provides both connectionless and connection-oriented service.
+#### 10.2
+* Connection Oriented Networks
+  * Virtual circuits provide pathways from source to destination 
+    * ensure packets are received in order
+    * packets carry a VCI (VC identifier) instead of an IP
+    * each router & switch contains info for every connection
+    * VCIs identify connections on each link with forwarding tables
+#### 10.3
+* Connectionless Datagram Forwarding
+  * routers do not maintain state info about end-to-end connection
+  * packets forwarded based on dest. host IP address
+  * packets from the same source-dest. pair can take different paths/aririve out of order
+  * forwarding tables map dest. IP address ranges to router interfaces
+  * small networks can configure routes manually (static routing)
 ***
 #### **Reflection**
 I had a lot of fun getting both un-rusty in Packet Tracer basics and making a simple hardware network for the first time!
