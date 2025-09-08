@@ -4,12 +4,12 @@
 
 * Technical Content
   * [Lab 3-2](#lab-3-2)
-  * [Lab 3-3](#lab3-3)
+  * [Lab 3-3](#lab-3-3)
     * [Enable & Set Up DHCP](#enable--set-up-dhcp)
     * [Testing DHCP](#testing-dhcp)
     * [DHCP Relay](#dhcp-relay)
     * [Configure Clients to use DHCP](#configure-clients-to-use-dhcp)
-  * [Lab 3-1](#lab3-1)
+  * [Lab 3-1](#lab-3-1)
     * [Equipment](#equipment)
     * [Setup](#setup)
     * [Configuring IPs](#configuring-ips)
