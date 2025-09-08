@@ -5,7 +5,7 @@
 * Technical Content
   * [Lab 3-2](#lab-3-2)
   * [Lab 3-3](#lab3-3)
-  * [Lab 3-1](#lab3-1
+  * [Lab 3-1](#lab3-1)
 
 * Reading Notes
   * [10.10](#10.10)
