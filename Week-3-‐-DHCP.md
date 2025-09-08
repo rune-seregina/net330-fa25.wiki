@@ -89,7 +89,63 @@
       * <img width="473" height="226" alt="image" src="https://github.com/user-attachments/assets/d3073ef7-9a6e-46be-8009-24777ea4ae7c" />
 ***
 #### Lab 3-1
-* x
+* Equipment:
+  * 1841 router will be an 1841 router
+  * 2960 switches can be small Netgear switches for simplicity
+  * Laptop/server can be Foster Workstations booted to Kali Linux Thumbdrives 
+  * <img width="653" height="260" alt="image" src="https://github.com/user-attachments/assets/bb97a73b-11c4-4b29-8a7b-a5233054fae9" />
+* Setup:
+  * Connect Ethernet Cables to gear
+    * FE0/0 on router will be for Skiff Server
+    * FE0/1 on switch will be for Foster Laptop
+    * Before connecting end devices, console into the router using USB and PuTTY
+      * use the .exe found [here](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)
+      * find what COM port its using
+        * <img width="236" height="57" alt="image" src="https://github.com/user-attachments/assets/269119b3-1cf3-4066-9770-cfe742dfd5de" />
+    * Connect cable to console port (also light blue) on router
+    * Power on switch (plug it in if not already running)
+    * Open Putty on Workstation
+    * Under Connection - Go to Serial and enter the following
+      * `Serial Line to Connect: COM 3`
+      * `Bits per sec    :  9600`
+      * `Data bits       :     8` 
+      * `Parity          :  none`
+      * `Stop bits       :     1` 
+      * `Flow control    :  none`
+    * Click Open - Hit Enter and you should have access!
+      * <img width="558" height="546" alt="image" src="https://github.com/user-attachments/assets/e53f099f-e91d-4818-bd63-2451fa0a77e3" />
+* Configuring IPs
+  * Subnet for Foster is 192.168.3.0/24 = Fast Ethernet 0/1
+  * Subnet for Skiff is 192.168.1.0/24 = FastEthernet 0/0
+  * Skiff Server
+    * Leave Kali on the Ireland Network/have internet access through Champlain
+    * run `sudo apt update`   (NOTE: if it fails with a time discrepancy - use the date command to make sure the time is correct.  Mine had the right time but in UTC so it was five hours behind: `sudo date --set="2024-09-09 14:23:00" `
+    * install dhcp server with manual key
+      * `wget -q -O - https://archive.kali.org/archive-key.asc | sudo apt-key add -`
+      * `sudo apt install isc-dhcp-server
+    * now we can disconnect from network and to our skiff switch
+      * assign a manual IP address
+        * `nmtui`
+        * `192.168.1.100/24`
+        * `ip addr` to check
+* Configure DHCP Server on Skiff Server
+  * edit `/etc/default/isc-dhcp-server` (vi or nano)
+  * update this line to match:  `INTERFACESv4="eth0"`
+  * edit `/etc/dhcp/dhcpd.conf` (vi or nano)
+    * `subnet 192.168.1.0 netmask 255.255.255.0 {`
+    * `range 192.168.1.200 192.168.1.205;`
+    * `option routers 192.168.1.1;`
+    * `}`
+    * `subnet 192.168.3.0 netmask 255.255.255.0 {`
+    * `range 192.168.3.200 192.168.3.205;`
+    * `option routers 192.168.3.1;`
+    * `}`
+  * `sudo systemctl start isc-dhcp-server` to start dhcp server
+    * should show "active"
+* Update Router with "ip helper-address"
+  * <img width="636" height="93" alt="image" src="https://github.com/user-attachments/assets/aa3feceb-d604-4a09-96b5-816f9c699910" />
+* Get DHCP for Foster laptop
+  * 
 ***
 #### 10.10
 * DHCP Purpose:
