@@ -6,6 +6,14 @@
   * [Lab 3-2](#lab-3-2)
   * [Lab 3-3](#lab3-3)
   * [Lab 3-1](#lab3-1)
+    * [Equipment](#equipment)
+    * [Setup](#setup)
+    * [Configuring IPs](#configuring-ips)
+    * [Configure DHCP Server on Skiff Server](#configure-dhcp-server-on-skiff-server)
+    * [Update Router with "ip helper-address"](#update-router-with-ip-helper-address)
+    * [Get DHCP for Foster laptop](#get-dhcp-for-foster-laptop)
+    * [Deliverable 1: screenshot of "ip addr" command on Foster laptop showing the DHCP assignment](#deliverable-1-screenshot-of-ip-addr-command-on-foster-laptop-showing-the-dhcp-assignment)
+    * [Deliverable 2: screenshot of the contents of "/var/lib/dhcp/dhcpd.leases" on skiff server showing DHCP lease](#deliverable-2-screenshot-of-the-contents-of-varlibdhcpdhcpdleases-on-skiff-server-showing-dhcp-lease)
 
 * Reading Notes
   * [10.10](#10.10)
@@ -89,12 +97,12 @@
       * <img width="473" height="226" alt="image" src="https://github.com/user-attachments/assets/d3073ef7-9a6e-46be-8009-24777ea4ae7c" />
 ***
 #### Lab 3-1
-* Equipment:
+* #### Equipment:
   * 1841 router will be an 1841 router
   * 2960 switches can be small Netgear switches for simplicity
   * Laptop/server can be Foster Workstations booted to Kali Linux Thumbdrives 
   * <img width="653" height="260" alt="image" src="https://github.com/user-attachments/assets/bb97a73b-11c4-4b29-8a7b-a5233054fae9" />
-* Setup:
+* #### Setup:
   * Connect Ethernet Cables to gear
     * FE0/0 on router will be for Skiff Server
     * FE0/1 on switch will be for Foster Laptop
@@ -114,7 +122,7 @@
       * `Flow control    :  none`
     * Click Open - Hit Enter and you should have access!
       * <img width="558" height="546" alt="image" src="https://github.com/user-attachments/assets/e53f099f-e91d-4818-bd63-2451fa0a77e3" />
-* Configuring IPs
+* #### Configuring IPs
   * Subnet for Foster is 192.168.3.0/24 = Fast Ethernet 0/1
   * Subnet for Skiff is 192.168.1.0/24 = FastEthernet 0/0
   * Skiff Server
@@ -128,7 +136,7 @@
         * `nmtui`
         * `192.168.1.100/24`
         * `ip addr` to check
-* Configure DHCP Server on Skiff Server
+* #### Configure DHCP Server on Skiff Server
   * edit `/etc/default/isc-dhcp-server` (vi or nano)
   * update this line to match:  `INTERFACESv4="eth0"`
   * edit `/etc/dhcp/dhcpd.conf` (vi or nano)
@@ -142,10 +150,17 @@
     * `}`
   * `sudo systemctl start isc-dhcp-server` to start dhcp server
     * should show "active"
-* Update Router with "ip helper-address"
+  * add a route to the foster network via the router address
+    * `sudo ip route add 192.168.3.0/24 via 192.168.1.1`
+* #### Update Router with "ip helper-address"
   * <img width="636" height="93" alt="image" src="https://github.com/user-attachments/assets/aa3feceb-d604-4a09-96b5-816f9c699910" />
-* Get DHCP for Foster laptop
-  * 
+* #### Get DHCP for Foster laptop
+  * `dhclient -r eth0`
+  * `dhclient eth0`
+* #### Deliverable 1: screenshot of "ip addr" command on Foster laptop showing the DHCP assignment
+  * <img width="754" height="568" alt="image" src="https://github.com/user-attachments/assets/dd32512d-8c1a-4874-b57a-0eb05d9ae956" />
+* #### Deliverable 2: screenshot of the contents of "/var/lib/dhcp/dhcpd.leases" on skiff server showing DHCP lease
+  * <img width="769" height="445" alt="image" src="https://github.com/user-attachments/assets/21708911-c91e-4066-ab02-cf6fb6e07b54" />
 ***
 #### 10.10
 * DHCP Purpose:
