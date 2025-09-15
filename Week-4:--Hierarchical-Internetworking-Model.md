@@ -67,6 +67,25 @@
   * Unfortunately... we cut our losses after following the same steps we did on Packet Tracer as we realized it would likely take much longer to troubleshoot what was wrong than it was worth.
 ***
 #### Lab 4-1 (Packet Tracer)
+* VLAN Table
+  * <img width="684" height="605" alt="image" src="https://github.com/user-attachments/assets/5df0eac4-5b66-407c-953d-2c4a3be6ae53" />
+* West-MLS
+  * Hostname
+    * <img width="637" height="102" alt="image" src="https://github.com/user-attachments/assets/cc12f385-fe4f-424a-8710-3084c400f478" />
+  * VLAN Names
+    * <img width="440" height="515" alt="image" src="https://github.com/user-attachments/assets/e3ec47c2-a758-4ae4-bdf0-3774f4db19de" />
+  * VLAN Default Gateway Interfaces
+    * <img width="592" height="715" alt="image" src="https://github.com/user-attachments/assets/1ae86a26-1fe2-42aa-9976-02fa1f73647d" />
+  * Trunk Ports
+    * <img width="512" height="17" alt="image" src="https://github.com/user-attachments/assets/06756e43-7915-4a55-8f82-c45551a244e5" />
+    * <img width="577" height="26" alt="image" src="https://github.com/user-attachments/assets/19bd7055-3f73-4cb1-9505-bc445dee3f81" />
+    * <img width="589" height="28" alt="image" src="https://github.com/user-attachments/assets/5a59080f-5f87-444b-bed7-0adb832da117" />
+    * <img width="484" height="19" alt="image" src="https://github.com/user-attachments/assets/4f289642-6d97-404c-b453-73c6823cd60f" />
+    * <img width="577" height="26" alt="image" src="https://github.com/user-attachments/assets/19bd7055-3f73-4cb1-9505-bc445dee3f81" />
+    * <img width="589" height="28" alt="image" src="https://github.com/user-attachments/assets/9ebf5af2-75f2-4ccd-b30e-3c60f84c6041" />
+
+
+
 ***
 #### **Reflection**
 I had a lot of fun getting both un-rusty in Packet Tracer basics and making a simple hardware network for the first time!W
