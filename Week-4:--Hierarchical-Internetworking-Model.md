@@ -83,9 +83,32 @@
     * <img width="484" height="19" alt="image" src="https://github.com/user-attachments/assets/4f289642-6d97-404c-b453-73c6823cd60f" />
     * <img width="577" height="26" alt="image" src="https://github.com/user-attachments/assets/19bd7055-3f73-4cb1-9505-bc445dee3f81" />
     * <img width="589" height="28" alt="image" src="https://github.com/user-attachments/assets/9ebf5af2-75f2-4ccd-b30e-3c60f84c6041" />
-
-
-
+* North-West-Wing-Switch
+  * Hostname
+    * <img width="475" height="25" alt="image" src="https://github.com/user-attachments/assets/618fac31-3ce8-416a-88f3-5b69606f99b1" />
+  * Add VLAN 100
+    * <img width="558" height="61" alt="image" src="https://github.com/user-attachments/assets/9e06895d-f607-4590-81b6-ae3b944be670" />
+  * Access Port (FE1/1)
+    * <img width="625" height="44" alt="image" src="https://github.com/user-attachments/assets/0e2db3e1-7dd5-4ec8-b29c-06125fc58bd3" />
+  * Trunk Port (FE0/1)
+    * <img width="735" height="63" alt="image" src="https://github.com/user-attachments/assets/64fa066f-f7ca-40e3-b860-09399da8f446" />
+* South-West-Wing-Switch
+  * Hostname
+    * <img width="586" height="42" alt="image" src="https://github.com/user-attachments/assets/08c8eebf-a1ce-4f46-bb28-b8e17060b377" />
+  * Add VLAN 110
+    * <img width="557" height="51" alt="image" src="https://github.com/user-attachments/assets/21f7ffbf-5c68-4986-960a-160f09ad3ef1" />
+  * Access Port (FE1/1)
+    * <img width="631" height="64" alt="image" src="https://github.com/user-attachments/assets/1aeab340-8942-401b-9ce1-6d66f947fdb2" />
+  * Trunk Port (FE0/1)
+    * <img width="716" height="75" alt="image" src="https://github.com/user-attachments/assets/ebf242af-8656-4a5f-a184-70302b114180" />
+* West-Clinic PC
+  * <img width="455" height="163" alt="image" src="https://github.com/user-attachments/assets/8e6899b4-5f95-4f3b-ae5f-7d61b7150f25" />
+* West-Admin PC
+  * <img width="563" height="110" alt="image" src="https://github.com/user-attachments/assets/028ab708-c876-4eb5-9572-49221f650f5f" />
+* Cabling
+  * <img width="491" height="504" alt="image" src="https://github.com/user-attachments/assets/82e454ee-b7be-4338-947e-839d55120825" />
+* Deliverable - Clinic PC on North can ping Admin PC on South
+  * <img width="607" height="354" alt="image" src="https://github.com/user-attachments/assets/a44213dd-c433-449c-a876-49e95d9c7909" />
 ***
 #### **Reflection**
-I had a lot of fun getting both un-rusty in Packet Tracer basics and making a simple hardware network for the first time!W
+A lot of this lab was repeat of VLSM but with some trickier cabling/VLANs since we had to do this IRL in groups.
