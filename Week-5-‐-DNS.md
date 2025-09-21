@@ -1,0 +1,121 @@
+**Table of contents**
+* Intro
+  * [Resources & Guides](#resources--guides)
+  * [Reading - 2.1.1-2.1.4](#reading---211-214)
+    * [2.1.1](#2-1-1)
+    * [2.1.2](#2-1-2)
+    * [2.1.3](#2-1-3)
+    * [2.1.4](#2-1-4)
+
+* Technical Content
+  * [Lab 5-1](#lab-5-1)
+
+* Conclusion
+  * [Reflection](#reflection)
+***
+#### Resources & Guides
+* x
+#### Reading - 2.1.1-2.1.4
+* #### 2.1.1
+  * DNS importance
+    * DNS replaces old hosts file system (not scalable)
+    * Maps human-readable domain names to IP addresses
+    * implemented as a distributed, hierarchical database and an application-layer protocol
+  * Structure
+    * centralization (non layers) would mean failure points, bottlenecks, and scaling issues
+    * DNS Heirarchy
+      * Root servers
+        * provide referrals to TLD servers when local DNS cannot resolve a query
+      * TLDs
+        * responsible for domains like .com, .edu, .gov, country domains (.jp, .es)
+        * managed by organizations such as ICANN, Network Solutions, and Educause
+      * Authoritative name servers
+        * each organization with a internet host must have one
+        * provide mappings for services like mail and web servers
+        * can be managed internally or outsourced to ISPs
+  * Query Process
+    * client queries local DNS server
+    * server checks cache and queries root server if nothing cached
+    * root server points to appropriate TLD server
+    * authoritative server provides final answer
+* #### 2.1.2
+  * Recursive Queries
+    * local DNS server takes responsibility for resolving the query
+    * root --> TLD --> authoritative server, then return answer to the host
+    * used when a host requests an IP and the local DNS does the work on the clients behalf
+    * typically only served for hosts on the same domain to reduce load
+  * Iterative Queries
+    * server queried can return the answer or a referral to another server
+    * root --> tld --> authoritative server
+    * client (local DNS server) iteratively follows chain in separate requests
+  * Example
+    * `client.auburn.edu` asks `dns.auburn.edu`, where is `www.mit.edu`?
+    * if not cached, `dns.auburn.edu` performs recursive resolution
+    * root replies with referral to .edu TLD
+    * TLD refers to `mit.edu` authoritative name server, `ns.mit.edu`
+    * `ns.mit.edu` provides original record
+  * Authoritative name servers
+    * contain original sets of recourse records (RRs) for their domain
+    * secondary servers hold synchronized copies for reliability
+    * 3 servers are recommended for redundancy
+* #### 2.1.3
+  * Local DNS server
+    * default name server of a certain organization
+    * acts as a proxy for client hosts, forwarding queries to the DNS heirarchy
+    * uses DNS resolver process to map names to IPs
+  * Resolvers
+    * programs that query name servers and return results to clients
+    * can run on clients, servers, DNS servers
+    * cache mapping
+  * Recursive vs. Caching servers
+    * often synonymous
+    * recursive server - resolves names fully for clients
+    * caching server - stores answers to speed up repeated queries
+    * Example - routers act as recursive/catching DNS servers, sometimes referred to as a DNS relay
+  * Caching
+    * prevents repeating full resolving process 
+    * TTLs define how long mappings stay cached
+    * reduces load on root and tld servers
+  * Security/Access Control
+    * "recursive access control" limits which hosts can use recusion
+    * sensitive DNS zones should only be able to be queried by local users
+    * redundancy ensures reliability
+  * Protocol & Ports
+    * DNS primarily uses UDP port 53 for lookups
+    * TCP port 53 is used for large responses (more than 512 bytes) or zone transfers
+    * firewalls/VPN rules must allow DNS traffic for remote resolution
+  * Config
+    * recursive servers need access to root server addresses
+* #### 2.1.4
+  * RRs (resource records) - building blocks of DNS responses
+    * formats:
+      * `(name, [pref.], value, type, [TTL])` simplified
+      * `name [TTL] [Class] Type [pref.] value` used by BIND servers
+    * Common RR types
+      * A = hostname → IP address
+      * NS = domain → authoritative name server
+      * CNAME = alias → canonical name
+      * MX = domain → mail server (with preference ranking)
+  * Inserting RRs
+    * domain must be registered with a registrar
+    * registrar inserts NS and A records into the TLD server
+    * authoritative server holds A, MX, and other domain-specific records
+    * Example:
+      * registrar inserts NS + A into .edu, authoritative DNS (dns.auburn.edu) manages detailed zone records
+    * orgs. also outsource DNS to ISPs and hosting companies
+  * MX and CNAME
+    * DNS supports aliasing via CNAME record
+    * MX records must point to canonical (A) records, not CNAMEs
+    * best practice is MX --> A record --> IP address
+  * nslookup
+    * diagnostic tool for querying DNS directly
+    * nslookup www.cnn.com → gets A record
+    * can find authoritative and non-authoritative answers
+    * used to test connectivity and DNS resolution
+    * supports queries for A, MX, and NS records
+***
+#### Lab 5-1
+* x
+***
+#### **Reflection**
+A lot of this lab was repeat of VLSM but with some trickier cabling/VLANs since we had to do this IRL in groups.
