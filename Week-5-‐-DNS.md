@@ -115,7 +115,25 @@
     * supports queries for A, MX, and NS records
 ***
 #### Lab 5-1
-* x
+* I. Design
+  * 1. Plan you IP Address/Subnet scheme:
+  * You will use 10.X.0.0/8 where X is your workstation number. **I'm using my laptop, I will use `10.9.0.0/8` just because 9 is my favorite number**
+  * Create a table for your IP subnets that includes
+    * Network Address, Subnet Mask, VLAN ID, Host Ranges, Default Gateway (Router) and DHCP pool ranges
+    * You need to include the following subnets:
+    * Default Subnet (VLAN 1) used for networking services such as DHCP and DNS (150 IP's)
+    * "Clinic" VLAN used for Dr.'s and Nurses (300 IP's)
+    * "Visitor" VLAN used by patients and guests (300 IP's)
+    * "Office" VLAN used for administrative staff (300 IP's)
+    * "Counseling" VLAN used by mental health practice (150 IPs)
+  * #### Deliverable 1: Subnet Table
+VLAN ID | VLAN_NAME | Hosts Needed | Network Address| Netmask | Router Address | Host Range | DHCP Pool Range
+-- | -- | -- | -- | -- | -- | -- | --
+100 | Office | 300 | 10.9.0.0 | /23, 255.255.254.0 | 10.9.0.1/23 | 10.9.0.2/23 - 10.9.1.254/23 | TBD
+120 | Clinic | 300 | 10.9.2.0 | /23, 255.255.254.0 | 10.9.2.1/23 | 10.9.2.2/23 - 10.9.3.254/23 | TBD
+140 | Visitor | 300 | 10.9.4.0 | /23,255.255.254.0 | 10.9.4.1/23 | 10.9.4.2/23 - 10.9.5.254/23 | TBD
+200 | Counseling | 150 | 10.9.6.0 | /24, 255.255.255.0 | 10.9.6.1/24 | 10.9.6.2/24 - 10.9.6.254/23 | TBD
+1 | Default | 150 | 10.9.7.0 | /24, 255.255.255.0 | 10.9.7.1/24 | 10.9.7.2/24 - 10.9.7.254/24 | TBD
 ***
 #### **Reflection**
 A lot of this lab was repeat of VLSM but with some trickier cabling/VLANs since we had to do this IRL in groups.
