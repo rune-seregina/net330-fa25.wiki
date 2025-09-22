@@ -156,48 +156,80 @@ VLAN ID | VLAN_NAME | Hosts Needed | Network Address| Netmask | Router Address |
     * Add VLANs to Router
       * `vlan 100`
       * `name office`
-      * `exit`
       * `vlan 120`
       * `name clinic`
-      * `exit`
       * `vlan 140`
       * `name visitor`
-      * `exit`
       * `vlan 200`
       * `name counseling`
     * Add IP addresses to VLAN interfaces
       * `interface vlan 1`
       * `ip address 10.9.7.1 255.255.255.0`
       * `no shutdown`
-      * `exit`
       * `interface vlan 100`
       * `ip address 10.9.0.1 255.255.254.0`
-      * `exit`
       * `interface vlan 120`
       * `ip address 10.9.2.1 255.255.254.0`
-      * `exit`
       * `interface vlan 140`
       * `ip address 10.9.4.1 255.255.254.0`
-      * `exit`
       * `interface vlan 200`
       * `ip address 10.9.6.1 255.255.255.0`
-      * `exit`
     * Configure trunk ports to connect to core switches
       * `interface FastEthernet0/1` (North-Core-Switch)
       * `switchport trunk encapsulation dot1q`
       * `switchport mode trunk`
       * `switchport trunk allowed vlan 100,120,140`
-      * `exit`
       * `interface FastEthernet0/2` (South-Core-Switch)
       * `switchport trunk encapsulation dot1q`
       * `switchport mode trunk`
       * `switchport trunk allowed vlan 100,120,140`
-      * `exit`
       * `interface FastEthernet0/3` (Data-Center-Core-Switch)
       * `switchport trunk encapsulation dot1q`
       * `switchport mode trunk`
       * `switchport trunk allowed vlan 1`
-   * `copy run start` to save
+    * `copy run start` to save
+  * #### 2. Configure North-Core-Switch and South-Core-Switch
+    * Hostname
+      * `hostname North/South-Core-Switch`
+    * Add VLANS
+      * `vlan 100`
+      * `name office`
+      * `vlan 120`
+      * `name clinic`
+      * `vlan 140`
+      * `name visitor`
+    * Configure trunk ports to connect router and edge switch
+      * `interface FastEthernet0/1` (Hospital-Router)
+      * `switchport mode trunk`
+      * `switchport trunk allowed vlan 100,120,140`
+      * `interface FastEthernet0/2` (North-Wing-Switch/South-Wing-Switch)
+      * `switchport mode trunk`
+      * `switchport trunk allowed vlan 100,120,140`
+    * `copy run start` to save
+  * #### 3. Configure North-Wing-Edge-Switch and South-Wing-Edge-Switch
+    * Hostname
+      * `hostname North/South-Wing-Edge-Switch`
+    * Add VLANS
+      * `vlan 100`
+      * `name office`
+      * `vlan 120`
+      * `name clinic`
+      * `vlan 140`
+      * `name visitor`
+    * Assign 6 ports to Office
+      * `interface range FastEthernet0/5-10`
+      * `switchport access vlan 100`
+    * Assign 6 ports to Clinic
+      * `interface range FastEthernet0/11-16`
+      * `switchport access vlan 120`
+    * Assign 4 ports to Visitor
+      * `interface range FastEthernet0/17-20`
+      * `switchport access vlan 140`
+    * Configure trunk port to connect core switch
+      * `interface FastEthernet0/1`
+      * `switchport mode trunk`
+      * `switchport trunk allowed vlan 100,120,140`
+    * `copy run start` to save
 ***
 #### **Reflection**
 A lot of this lab was repeat of VLSM but with some trickier cabling/VLANs since we had to do this IRL in groups.
