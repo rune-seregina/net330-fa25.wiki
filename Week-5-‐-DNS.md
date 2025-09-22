@@ -131,7 +131,7 @@ VLAN ID | VLAN_NAME | Hosts Needed | Network Address| Netmask | Router Address |
 -- | -- | -- | -- | -- | -- | -- | --
 100 | Office | 300 | 10.9.0.0 | /23, 255.255.254.0 | 10.9.0.1/23 | 10.9.0.2/23 - 10.9.1.254/23 | TBD
 120 | Clinic | 300 | 10.9.2.0 | /23, 255.255.254.0 | 10.9.2.1/23 | 10.9.2.2/23 - 10.9.3.254/23 | TBD
-140 | Visitor | 300 | 10.9.4.0 | /23,255.255.254.0 | 10.9.4.1/23 | 10.9.4.2/23 - 10.9.5.254/23 | TBD
+140 | Visitor | 300 | 10.9.4.0 | /23, 255.255.254.0 | 10.9.4.1/23 | 10.9.4.2/23 - 10.9.5.254/23 | TBD
 200 | Counseling | 150 | 10.9.6.0 | /24, 255.255.255.0 | 10.9.6.1/24 | 10.9.6.2/24 - 10.9.6.254/23 | TBD
 1 | Default | 150 | 10.9.7.0 | /24, 255.255.255.0 | 10.9.7.1/24 | 10.9.7.2/24 - 10.9.7.254/24 | TBD
   * #### 2. Design the network in Packet Tracer:
@@ -230,6 +230,30 @@ VLAN ID | VLAN_NAME | Hosts Needed | Network Address| Netmask | Router Address |
       * `switchport mode trunk`
       * `switchport trunk allowed vlan 100,120,140`
     * `copy run start` to save
+  * #### 4. Configure Data-Center-Core-switch
+    * Hostname
+      * `hostname Data-Center-Core-Switch`
+    * Only uses VLAN 1 (so minimal config required)
+    * Connect Data-Center-Core to Router (Trunk not required on either side)
+      * I made a trunk port on the router anyway so here's the trunk port :)
+      * `interface FastEthernet0/1`
+      * `switchport mode trunk`
+      * `switchport trunk allowed vlan 1`
+  * <img width="851" height="555" alt="image" src="https://github.com/user-attachments/assets/7b7c501a-e2ff-4a89-93ea-7dd682daff47" />
+  * #### 5. Configure DHCP Server
+    * Assign DHCP server proper address
+      * <img width="441" height="45" alt="image" src="https://github.com/user-attachments/assets/8514f47c-df2c-4ded-b24c-5d31629b189a" />
+      * <img width="177" height="26" alt="image" src="https://github.com/user-attachments/assets/68c07e26-8ff7-4dcf-b3f7-9718dc3acd2a" />
+    * Create DHCP pools for the client VLANs
+      * Services > DHCP > Turn Service "On"
+      * serverPool (vlan 1), server pool 10.9.7.5-10.9.7.155
+        * <img width="952" height="89" alt="image" src="https://github.com/user-attachments/assets/4e5f33c8-96df-4fc6-ae1c-56f41bc72b78" />
+      * Office (vlan 100), server pool 10.9.0.10-10.9.0.310
+      * img
+    * Connect server to Data Center Core switch
+    * To get DHCP working - don't forget "Helper"
+    * SUBMISSION: Screenshot of a PC with proper DHCP address (config page in PT)
+    * SUBMISSION Screenshot of PC's on different subnets pinging one another
 ***
 #### **Reflection**
 A lot of this lab was repeat of VLSM but with some trickier cabling/VLANs since we had to do this IRL in groups.
