@@ -115,8 +115,8 @@
     * supports queries for A, MX, and NS records
 ***
 #### Lab 5-1
-* I. Design
-  * 1. Plan you IP Address/Subnet scheme:
+* #### I. Design
+  * #### 1. Plan you IP Address/Subnet scheme:
   * You will use 10.X.0.0/8 where X is your workstation number. **I'm using my laptop, I will use `10.9.0.0/8` just because 9 is my favorite number**
   * Create a table for your IP subnets that includes
     * Network Address, Subnet Mask, VLAN ID, Host Ranges, Default Gateway (Router) and DHCP pool ranges
@@ -134,6 +134,70 @@ VLAN ID | VLAN_NAME | Hosts Needed | Network Address| Netmask | Router Address |
 140 | Visitor | 300 | 10.9.4.0 | /23,255.255.254.0 | 10.9.4.1/23 | 10.9.4.2/23 - 10.9.5.254/23 | TBD
 200 | Counseling | 150 | 10.9.6.0 | /24, 255.255.255.0 | 10.9.6.1/24 | 10.9.6.2/24 - 10.9.6.254/23 | TBD
 1 | Default | 150 | 10.9.7.0 | /24, 255.255.255.0 | 10.9.7.1/24 | 10.9.7.2/24 - 10.9.7.254/24 | TBD
+  * #### 2. Design the network in Packet Tracer:
+    * Create Border/Distribution, Core, and Edge boundaries
+      * NOTE: we will be using 1 Distribution area in this lab for simplicity - and the single Distribution Switch/Router is also the Border Router
+      * Edge: North Wing switch, South Wing switch, and Counseling Center switch (South Wing):
+        * use 2960's
+      * Core: North-Core, South-Core, and Data-Center-Core switches
+        * use 2960's
+      * Add 2 servers to the core - one will be for DNS and one for DHCP
+    * Border/Distribution: Hospital Router (Use 3560 Multilayer Switch)
+  * #### Deliverable 2: Screenshot of Packet Tracer Workspace
+    * <img width="1157" height="533" alt="image" src="https://github.com/user-attachments/assets/1eff317c-1c04-4e77-902f-5856fe82ae72" />
+* #### I. Build
+  * #### 1. Configure Hospital Router
+    * Enable Routing
+      * `enable`
+      * `config t`
+      * `ip routing`
+    * Hostname
+      * `hostname Hospital-Router`
+    * Add VLANs to Router
+      * `vlan 100`
+      * `name office`
+      * `exit`
+      * `vlan 120`
+      * `name clinic`
+      * `exit`
+      * `vlan 140`
+      * `name visitor`
+      * `exit`
+      * `vlan 200`
+      * `name counseling`
+    * Add IP addresses to VLAN interfaces
+      * `interface vlan 1`
+      * `ip address 10.9.7.1 255.255.255.0`
+      * `no shutdown`
+      * `exit`
+      * `interface vlan 100`
+      * `ip address 10.9.0.1 255.255.254.0`
+      * `exit`
+      * `interface vlan 120`
+      * `ip address 10.9.2.1 255.255.254.0`
+      * `exit`
+      * `interface vlan 140`
+      * `ip address 10.9.4.1 255.255.254.0`
+      * `exit`
+      * `interface vlan 200`
+      * `ip address 10.9.6.1 255.255.255.0`
+      * `exit`
+    * Configure trunk ports to connect to core switches
+      * `interface FastEthernet0/1` (North-Core-Switch)
+      * `switchport trunk encapsulation dot1q`
+      * `switchport mode trunk`
+      * `switchport trunk allowed vlan 100,120,140`
+      * `exit`
+      * `interface FastEthernet0/2` (South-Core-Switch)
+      * `switchport trunk encapsulation dot1q`
+      * `switchport mode trunk`
+      * `switchport trunk allowed vlan 100,120,140`
+      * `exit`
+      * `interface FastEthernet0/3` (Data-Center-Core-Switch)
+      * `switchport trunk encapsulation dot1q`
+      * `switchport mode trunk`
+      * `switchport trunk allowed vlan 1`
+   * `copy run start` to save
 ***
 #### **Reflection**
 A lot of this lab was repeat of VLSM but with some trickier cabling/VLANs since we had to do this IRL in groups.
