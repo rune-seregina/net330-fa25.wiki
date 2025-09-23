@@ -9,7 +9,19 @@
 
 * Technical Content
   * [Lab 5-1](#lab-5-1)
-
+    * [1. Design](#i-design)
+      * [a. Plan your design/subnet scheme](#1-plan-you-ip-addresssubnet-scheme)
+        * [Deliverable 1: Subnet Table](#deliverable-1-subnet-table)
+      * [b. Design the network in Packet Tracer](#2-design-the-network-in-packet-tracer)
+        * [Deliverable 2: Screenshot of Packet Tracer Workspace](#deliverable-2-screenshot-of-packet-tracer-workspace)
+    * [2. Build](#ii-build)
+      * [a. Configure Hospital Router](#1-configure-hospital-router)
+      * [b. Configure North-Core-Switch and South-Core-Switch](#2-configure-north-core-switch-and-south-core-switch)
+      * [c. Configure North-Wing-Edge-Switch and South-Wing-Edge-Switch](#3-configure-north-wing-edge-switch-and-south-wing-edge-switch)
+      * [d. Configure Data-Center-Core-switch](#4-configure-data-center-core-switch)
+      * [e. 5. Configure DHCP Server](#5-configure-dhcp-server)
+        * [Deliverable 3: Screenshot of a PC with proper DHCP address (config page in PT)](#deliverable-3-screenshot-of-a-pc-with-proper-dhcp-address-config-page-in-pt)
+        * [Deliverable 4: Screenshot of PC's on different subnets pinging one another](#deliverable-4-screenshot-of-pcs-on-different-subnets-pinging-one-another)
 * Conclusion
   * [Reflection](#reflection)
 ***
@@ -145,7 +157,7 @@ VLAN ID | VLAN_NAME | Hosts Needed | Network Address| Netmask | Router Address |
     * Border/Distribution: Hospital Router (Use 3560 Multilayer Switch)
   * #### Deliverable 2: Screenshot of Packet Tracer Workspace
     * <img width="1157" height="533" alt="image" src="https://github.com/user-attachments/assets/1eff317c-1c04-4e77-902f-5856fe82ae72" />
-* #### I. Build
+* #### II. Build
   * #### 1. Configure Hospital Router
     * Enable Routing
       * `enable`
@@ -264,11 +276,11 @@ VLAN ID | VLAN_NAME | Hosts Needed | Network Address| Netmask | Router Address |
         * `interface vlan 120` 
         * `ip helper-address 10.9.7.2`
         * `interface vlan 140` 
-        * `ip helper-address `10.9.7.2`
+        * `ip helper-address 10.9.7.2`
   * #### Deliverable 3: Screenshot of a PC with proper DHCP address (config page in PT)
       * <img width="617" height="123" alt="image" src="https://github.com/user-attachments/assets/5a341b5b-aab4-4f8b-9c1d-df48502c758e" />
   * #### Deliverable 4: Screenshot of PC's on different subnets pinging one another
     * <img width="1069" height="171" alt="image" src="https://github.com/user-attachments/assets/91ecd0db-073e-47c8-913a-7e2d67fa1ca1" />
 ***
 #### **Reflection**
-A lot of this lab was repeat of VLSM but with some trickier cabling/VLANs since we had to do this IRL in groups.
+x
