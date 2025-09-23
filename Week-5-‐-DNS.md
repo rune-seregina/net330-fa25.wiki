@@ -256,15 +256,19 @@ VLAN ID | VLAN_NAME | Hosts Needed | Network Address| Netmask | Router Address |
         * <img width="855" height="88" alt="image" src="https://github.com/user-attachments/assets/72ccab0a-971c-4391-9f90-6f1954730a8e" />
     * Connect server to Data Center Core switch
     * To get DHCP working - don't forget "Helper"
-      * Data-Center-Core-Switch: 
+      * Hospital Router: 
         * `interface vlan 1` 
-        * `ip helper-address `10.9.7.2`
+        * `ip helper-address 10.9.7.2`
         * `interface vlan 100` 
-        * `ip helper-address `10.9.7.2`
+        * `ip helper-address 10.9.7.2`
         * `interface vlan 120` 
+        * `ip helper-address 10.9.7.2`
+        * `interface vlan 140` 
         * `ip helper-address `10.9.7.2`
-    * SUBMISSION: Screenshot of a PC with proper DHCP address (config page in PT)
-    * SUBMISSION Screenshot of PC's on different subnets pinging one another
+  * #### Deliverable 3: Screenshot of a PC with proper DHCP address (config page in PT)
+      * <img width="617" height="123" alt="image" src="https://github.com/user-attachments/assets/5a341b5b-aab4-4f8b-9c1d-df48502c758e" />
+  * #### Deliverable 4: Screenshot of PC's on different subnets pinging one another
+    * <img width="1069" height="171" alt="image" src="https://github.com/user-attachments/assets/91ecd0db-073e-47c8-913a-7e2d67fa1ca1" />
 ***
 #### **Reflection**
 A lot of this lab was repeat of VLSM but with some trickier cabling/VLANs since we had to do this IRL in groups.
