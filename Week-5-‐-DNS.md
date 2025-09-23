@@ -22,6 +22,7 @@
       * [e. 5. Configure DHCP Server](#5-configure-dhcp-server)
         * [Deliverable 3: Screenshot of a PC with proper DHCP address (config page in PT)](#deliverable-3-screenshot-of-a-pc-with-proper-dhcp-address-config-page-in-pt)
         * [Deliverable 4: Screenshot of PC's on different subnets pinging one another](#deliverable-4-screenshot-of-pcs-on-different-subnets-pinging-one-another)
+        * [Deliverable 5: North PC pinging South PC](#deliverable-5-north-pc-pinging-south-pc)
 * Conclusion
   * [Reflection](#reflection)
 ***
@@ -280,7 +281,24 @@ VLAN ID | VLAN_NAME | Hosts Needed | Network Address| Netmask | Router Address |
   * #### Deliverable 3: Screenshot of a PC with proper DHCP address (config page in PT)
       * <img width="617" height="123" alt="image" src="https://github.com/user-attachments/assets/5a341b5b-aab4-4f8b-9c1d-df48502c758e" />
   * #### Deliverable 4: Screenshot of PC's on different subnets pinging one another
+    * <img width="639" height="156" alt="image" src="https://github.com/user-attachments/assets/f3905b3f-4896-45c1-821d-e9b77c41a60a" />
+  * #### Deliverable 5: North PC pinging South PC
     * <img width="1069" height="171" alt="image" src="https://github.com/user-attachments/assets/91ecd0db-073e-47c8-913a-7e2d67fa1ca1" />
+  * #### 7. Configure DNS
+    * Assign appropriate IP address to the DNS server
+      * <img width="390" height="95" alt="image" src="https://github.com/user-attachments/assets/c7db8f9f-7c16-4b48-a54b-dac0701af545" />
+    * Connect to Data-Center-Core
+    * Enable DNS services
+    * Create A Records for your two servers:
+      * ns.station-number-word.com (e.g. ns.twelve.com)
+      * dhcp.station-number-word.com (e.g. dhcp.twelve.com)
+        * <img width="627" height="102" alt="image" src="https://github.com/user-attachments/assets/6c488d63-b0df-4a25-ace2-7f05b921fa5f" />
+    * Update DHCP server to assign DNS server to clients
+      * <img width="94" height="204" alt="image" src="https://github.com/user-attachments/assets/4e70657b-1abf-498c-ac1c-908aba81f63c" />
+      * <img width="205" height="146" alt="image" src="https://github.com/user-attachments/assets/d6d989a5-d254-4031-b36d-9d72b9cedeec" />
+    * Verify that clients can resolve server IP's
+  * #### Deliverable 6: Screenshot of successful DNS resolution
+    * <img width="226" height="280" alt="image" src="https://github.com/user-attachments/assets/7cda5aed-0c86-4a9d-a6e8-1269b76900d5" />
 ***
 #### **Reflection**
 x
