@@ -129,11 +129,11 @@
   * #### Deliverable 1: Subnet Table
 VLAN ID | VLAN_NAME | Hosts Needed | Network Address| Netmask | Router Address | Host Range | DHCP Pool Range
 -- | -- | -- | -- | -- | -- | -- | --
-100 | Office | 300 | 10.9.0.0 | /23, 255.255.254.0 | 10.9.0.1/23 | 10.9.0.2/23 - 10.9.1.254/23 | TBD
-120 | Clinic | 300 | 10.9.2.0 | /23, 255.255.254.0 | 10.9.2.1/23 | 10.9.2.2/23 - 10.9.3.254/23 | TBD
-140 | Visitor | 300 | 10.9.4.0 | /23, 255.255.254.0 | 10.9.4.1/23 | 10.9.4.2/23 - 10.9.5.254/23 | TBD
+100 | Office | 300 | 10.9.0.0 | /23, 255.255.254.0 | 10.9.0.1/23 | 10.9.0.2/23 - 10.9.1.254/23 | 10.9.0.5 - 10.9.1.49
+120 | Clinic | 300 | 10.9.2.0 | /23, 255.255.254.0 | 10.9.2.1/23 | 10.9.2.2/23 - 10.9.3.254/23 | 10.9.2.5 - 10.9.3.49
+140 | Visitor | 300 | 10.9.4.0 | /23, 255.255.254.0 | 10.9.4.1/23 | 10.9.4.2/23 - 10.9.5.254/23 | 10.9.4.5 - 10.9.5.49
 200 | Counseling | 150 | 10.9.6.0 | /24, 255.255.255.0 | 10.9.6.1/24 | 10.9.6.2/24 - 10.9.6.254/23 | TBD
-1 | Default | 150 | 10.9.7.0 | /24, 255.255.255.0 | 10.9.7.1/24 | 10.9.7.2/24 - 10.9.7.254/24 | TBD
+1 | Default | 150 | 10.9.7.0 | /24, 255.255.255.0 | 10.9.7.1/24 | 10.9.7.2/24 - 10.9.7.254/24 | 10.9.7.5 - 10.9.7.154
   * #### 2. Design the network in Packet Tracer:
     * Create Border/Distribution, Core, and Edge boundaries
       * NOTE: we will be using 1 Distribution area in this lab for simplicity - and the single Distribution Switch/Router is also the Border Router
@@ -246,12 +246,23 @@ VLAN ID | VLAN_NAME | Hosts Needed | Network Address| Netmask | Router Address |
       * <img width="177" height="26" alt="image" src="https://github.com/user-attachments/assets/68c07e26-8ff7-4dcf-b3f7-9718dc3acd2a" />
     * Create DHCP pools for the client VLANs
       * Services > DHCP > Turn Service "On"
-      * serverPool (vlan 1), server pool 10.9.7.5-10.9.7.155
+      * serverPool (vlan 1), server pool 10.9.7.5-10.9.7.154
         * <img width="952" height="89" alt="image" src="https://github.com/user-attachments/assets/4e5f33c8-96df-4fc6-ae1c-56f41bc72b78" />
-      * Office (vlan 100), server pool 10.9.0.10-10.9.0.310
-      * img
+      * Office (vlan 100), server pool 10.9.0.10-10.9.1.49
+        * <img width="856" height="100" alt="image" src="https://github.com/user-attachments/assets/8f526e0d-5873-4931-a300-5d29f366bb05" />
+      * Clinic (vlan 120), server pool 10.9.2.5-10.9.3.49
+        * <img width="855" height="94" alt="image" src="https://github.com/user-attachments/assets/d42debec-ce78-484e-aa44-041933f28439" />
+      * Visitor (vlan 140), server pool 10.9.4.5-10.9.5.49
+        * <img width="855" height="88" alt="image" src="https://github.com/user-attachments/assets/72ccab0a-971c-4391-9f90-6f1954730a8e" />
     * Connect server to Data Center Core switch
     * To get DHCP working - don't forget "Helper"
+      * Data-Center-Core-Switch: 
+        * `interface vlan 1` 
+        * `ip helper-address `10.9.7.2`
+        * `interface vlan 100` 
+        * `ip helper-address `10.9.7.2`
+        * `interface vlan 120` 
+        * `ip helper-address `10.9.7.2`
     * SUBMISSION: Screenshot of a PC with proper DHCP address (config page in PT)
     * SUBMISSION Screenshot of PC's on different subnets pinging one another
 ***
