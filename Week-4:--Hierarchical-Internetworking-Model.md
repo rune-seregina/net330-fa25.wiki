@@ -36,7 +36,7 @@
     * [Trunk Ports Notes](https://github.com/rune-seregina/net330-fa25/wiki/Week-2:-VLSM#trunk-ports---ios-cli-commands)
     * <img width="365" height="229" alt="image" src="https://github.com/user-attachments/assets/fc836db8-0423-4a3f-99ce-4918dcfc01d2" />
     * note, we really only needed vlans 100 and 110 for our section of the network but during our troubleshooting we tried to allow all vlans
-* North-West-Wing-Switch Config
+* #### North-West-Wing-Switch Config
   * CABLE INTO SWITCH AND USE PUTTY.EXE
   * Add VLAN 100 for West Clinic
     * `vlan 100`
