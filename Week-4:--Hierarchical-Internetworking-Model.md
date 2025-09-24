@@ -15,7 +15,7 @@
 #### Lab 4-1 (Physical)
 * VLAN Assignments
   * <img width="704" height="481" alt="image" src="https://github.com/user-attachments/assets/aba707fa-ca7a-41de-a617-ddafc16461c7" />
-* Removing current config on a switch
+* #### Removing current config on a switch
   * `write erase`
   * `reload`
 * West-MLS Config
