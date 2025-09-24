@@ -26,8 +26,6 @@
         * [Deliverable 6: Screenshot of successful DNS resolution](#deliverable-6-screenshot-of-successful-dns-resolution)
       * [g. Bonus Activities](#8-bonus-activities)
         * [Final Packet Tracer File](#final-packet-tracer-file)
-* Conclusion
-  * [Reflection](#reflection)
 ***
 #### Reading - 2.1.1-2.1.4
 * #### 2.1.1
