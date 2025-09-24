@@ -1,6 +1,5 @@
 **Table of contents**
 * Intro
-  * [Resources & Guides](#resources--guides)
   * [Reading - 2.1.1-2.1.4](#reading---211-214)
     * [2.1.1](#2-1-1)
     * [2.1.2](#2-1-2)
@@ -30,8 +29,6 @@
 * Conclusion
   * [Reflection](#reflection)
 ***
-#### Resources & Guides
-* x
 #### Reading - 2.1.1-2.1.4
 * #### 2.1.1
   * DNS importance
