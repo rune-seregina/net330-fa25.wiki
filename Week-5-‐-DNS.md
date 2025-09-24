@@ -23,6 +23,10 @@
         * [Deliverable 3: Screenshot of a PC with proper DHCP address (config page in PT)](#deliverable-3-screenshot-of-a-pc-with-proper-dhcp-address-config-page-in-pt)
         * [Deliverable 4: Screenshot of PC's on different subnets pinging one another](#deliverable-4-screenshot-of-pcs-on-different-subnets-pinging-one-another)
         * [Deliverable 5: North PC pinging South PC](#deliverable-5-north-pc-pinging-south-pc)
+      * [f. Configure DNS](#7-configure-dns)
+        * [Deliverable 6: Screenshot of successful DNS resolution](#deliverable-6-screenshot-of-successful-dns-resolution)
+      * [g. Bonus Activities](#8-bonus-activities)
+        * [Final Packet Tracer File](#final-packet-tracer-file)
 * Conclusion
   * [Reflection](#reflection)
 ***
@@ -299,6 +303,26 @@ VLAN ID | VLAN_NAME | Hosts Needed | Network Address| Netmask | Router Address |
     * Verify that clients can resolve server IP's
   * #### Deliverable 6: Screenshot of successful DNS resolution
     * <img width="226" height="280" alt="image" src="https://github.com/user-attachments/assets/7cda5aed-0c86-4a9d-a6e8-1269b76900d5" />
-***
-#### **Reflection**
-x
+  * #### 8. Bonus Activities:
+    * Configuring Counseling Center Edge Switch and clients
+      * add VLAN 200 to fa0/3 on Hospital Router
+      * added VLAN 200 to South-Core-Switch, added to trunk ports fa0/1 and fa0/3
+      * added VLAN 200 to Counseling-edge-switch, configured trunk port fa0/1 and access ports fa0/5-10 to use vlan 200
+      * configured DHCP pool for counseling
+        * <img width="645" height="91" alt="image" src="https://github.com/user-attachments/assets/cf6b57b7-0337-4d0a-adbf-7d023dcd0a05" />
+        * `ip helper-address` on hospital-router for vlan 200
+     * dhcp was able to assign an IP to counseling!
+      * <img width="486" height="353" alt="image" src="https://github.com/user-attachments/assets/88040f6f-1992-4690-8c96-d9ab8f0c6323" />
+    * Add additional servers to data center (web...) and configure DNS records
+      * Add a new server
+      * Assign IP
+        * <img width="429" height="298" alt="image" src="https://github.com/user-attachments/assets/73038954-d4cb-43a3-a035-9960f6615c6b" />
+      * Turn on HTTP and HTTPS
+        * <img width="694" height="81" alt="image" src="https://github.com/user-attachments/assets/998e76d1-497c-46bf-805e-3dbddabfb90b" />
+      * Add server to DNS
+        * <img width="648" height="55" alt="image" src="https://github.com/user-attachments/assets/1fc87fde-bd79-4a98-85fe-607b9836ea28" />
+      * I can access web.nine.com from a PC
+         * <img width="845" height="275" alt="image" src="https://github.com/user-attachments/assets/744fb66e-4801-43c1-b134-4e673dc22e55" />
+    * #### Final Packet Tracer File
+      * <img width="930" height="651" alt="image" src="https://github.com/user-attachments/assets/6ebcef7f-d9a6-4579-90b9-5edd729fda28" />
+      * https://drive.google.com/file/d/1fhyeCQVOYSaCojMbYJk2EelJVO1QK8yn/view?usp=sharing
