@@ -62,3 +62,51 @@ x
 * #### Deliverables
   * <img width="462" height="214" alt="image" src="https://github.com/user-attachments/assets/ad0879ce-f937-4104-acd1-475760253708" />
   * <img width="623" height="320" alt="image" src="https://github.com/user-attachments/assets/1d31fc1a-723b-4ebb-9f5b-a8ff3e4516b4" />
+***
+#### Lab 6-2 NAT Configuration
+* #### Router 1 Interfaces
+  * `hostname Router1`
+  * `interface fa0/0`
+  * `ip address 192.168.0.1 255.255.255.0` (internal network router)
+  * `no shutdown`
+  * `interface serial0/0/0`
+  * `ip address 30.0.0.1 255.0.0.0` (router network)
+  * `no shutdown`
+  * `exit`
+  * `exit
+  * `show ip interface brief`
+    * <img width="649" height="68" alt="image" src="https://github.com/user-attachments/assets/98304bec-36ef-4aec-aff5-e56707b1438b" />
+* #### Router 2 Interfaces
+  * `hostname Router2`
+  * `interface fa0/0`
+  * `ip address 20.0.0.1 255.0.0.0` (external network router)
+  * `no shutdown`
+  * `interface serial0/0/0`
+  * `ip address 30.0.0.2 255.0.0.0` (router network)
+  * `no shutdown`
+  * `exit`
+  * `exit
+  * `show ip interface brief`
+    * <img width="646" height="66" alt="image" src="https://github.com/user-attachments/assets/5c8dbae0-b3ed-4f09-b2f7-c2e8439f1289" />
+* #### Gateway of Last Resort
+  * Router 1: Set the Default Route (or Gateway of Last Resort) to Router 2
+    * `ip route 0.0.0.0 0.0.0.0 30.0.0.2`
+* #### PAT
+  * Router 1
+    * Define inside and outside
+      * `interface fa0/0`
+      * `ip nat inside`
+      * `exit`
+      * `interface serial 0/0/0`
+      * `ip nat outside`
+    * Create Address Pool "test" for Public IP addresses that 192.168 clients can use. It only has 1 IP in the pool (30.0.0.120).
+      * `ip nat pool test 30.0.0.120 30.0.0.120 netmask 255.0.0.0`
+    * Create an access-list that defines which internal IP's can use the Public IP pool test
+      * `access-list 1 permit 192.168.0.0 0.0.0.255`
+    * Assign the pool + access rule to an interface. Says that access-list 1 (192.168 addresses) can be translated to the PAT IP from pool "test" when going from the "inside" to "outside". Overload states that the IP can be used by many (up to 64,000) clients.
+      * `ip nat inside source list 1 pool test overload`
+* #### Testing
+  * Open web browser and browser to 20.0.0.2 from PCs
+  * On Router 1:
+    * `show ip nat translations` or `sh ip nat trans`
+      * <img width="626" height="141" alt="image" src="https://github.com/user-attachments/assets/5f3be2bf-b96e-4d62-9677-e48913ab3763" />
