@@ -3,7 +3,7 @@
   * x
 
 * Technical Content
-  * [Lab 6-1: Static NAT Configuration](#lab-6-1-static-nat-configuration_
+  * [Lab 6-1: Static NAT Configuration](#lab-6-1-static-nat-configuration)
     * [Router 1 Interface Config](#router-1-interface-config)
     * [Router 0 Interface Config](#router-0-interface-config)
     * [IP Routing](#ip-routing)
