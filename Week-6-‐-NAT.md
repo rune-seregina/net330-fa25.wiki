@@ -125,12 +125,31 @@ x
 * Goals:
   * Configure IP addressing/gateways on all PC's and Servers using the IP Subnet Table provided
     * <img width="965" height="691" alt="image" src="https://github.com/user-attachments/assets/bdd8a742-2f5c-41ba-b694-7ebf81625779" />
+    * Burlington Telecom Server: 153.104.18.2/24
+    * Foster PC1: 192.168.3.2
+    * Foster PC2: 192.168.3.3
+    * Internal SRV 192.168.7.2
+    * Pub Web SRV: 192.168.7.3
+    * Skiff PC1: 192.168.1.2
+    * Skiff PC2: 192.168.1.3
   * Configure PAT on CC Border Router so that Foster and Skiff PC's can ping the BT server.(45 POINTS)
     * Remember: Foster and Skiff are using private IP addresses (192.168....) - so they can use a shared public IP to access Internet services (such as the Burlington Telecom Server)
+    * CC Router inside/outside NAT
+      * `interface fa0/0` (internal backbone network)
+      * `ip nat inside`
+      * `interface fa0/0` (cc-bt external network)
+      * `ip nat outside`
+      * `ip route 0.0.0.0 0.0.0.0 219.93.144.0`
+    * CC Router Access list
+      * `access-list 1 permit 192.168.1.0 0.0.0.255` (Foster network)
+      * `access-list 1 permit 192.168.3.0 0.0.0.255` (Skiff network)
+    * CC Router PAT
+      * `ip nat pool champ_pool 216.93.144.120 216.93.144.120 netmask 255.0.0.0`
+      * `ip nat inside source list 1 pool champ_pool overload`
     * Must demonstrate that NAT is working by showing ip nat translation table.  You will need to ping the server from CC pc's to generate entries in the table
-    * Hint: access lists can have more than one network in them - just enter a "access-list 1 permit..." line for each network that is allowed (Skiff and Foster)
-    * Remember: make sure to use an IP from the Champlain Public Network as the PAT pool address
-    * Use Lab 6-2 as a reference for the configuration
+      * <img width="628" height="188" alt="image" src="https://github.com/user-attachments/assets/5a1295c1-5183-49f3-8c05-bf1c2915125f" />
+      * <img width="734" height="45" alt="image" src="https://github.com/user-attachments/assets/500afd82-7286-4a7a-9716-0bbf7bab1899" />
+      * <img width="724" height="44" alt="image" src="https://github.com/user-attachments/assets/a0e2cc86-862f-4c61-bd77-8c750f3b3ebb" />
   * Configure Static NAT on Border Router so that BT Server can access the Ireland Pub Web Server(15 POINTS)
     * You want Internet users to be able to access your internal Public web server - but it is using a private address
     * Pub Web Server is assigned a 192.168.7.0/24 address - but needs to be reached on a 219.93.144.0 address by BT server
