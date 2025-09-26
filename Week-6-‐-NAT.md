@@ -12,10 +12,10 @@
     * [Deliverables](#deliverables)
   * [Lab 6-2: PAT Configuration](#lab-6-2-nat-configuration)
     * [Router 1 Interfaces](#router-1-interfaces)
-    * [Router 2 Interfaces)(#router-2-interfaces)
+    * [Router 2 Interfaces](#router-2-interfaces)
     * [Gateway of Last Resort](#gateway-of-last-resort)
     * [PAT](#pat)
-    * [Testing)(#testing)
+    * [Testing](#testing)
 ***
 x
 ***
