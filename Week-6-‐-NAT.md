@@ -10,6 +10,12 @@
     * [Static NAT on Router 1](#static-nat-on-router-1)
     * [Static Rule on Router 1](#static-rule-on-router-1)
     * [Deliverables](#deliverables)
+  * [Lab 6-2: PAT Configuration](#lab-6-2-nat-configuration)
+    * [Router 1 Interfaces](#router-1-interfaces)
+    * [Router 2 Interfaces)(#router-2-interfaces)
+    * [Gateway of Last Resort](#gateway-of-last-resort)
+    * [PAT](#pat)
+    * [Testing)(#testing)
 ***
 x
 ***
@@ -63,7 +69,7 @@ x
   * <img width="462" height="214" alt="image" src="https://github.com/user-attachments/assets/ad0879ce-f937-4104-acd1-475760253708" />
   * <img width="623" height="320" alt="image" src="https://github.com/user-attachments/assets/1d31fc1a-723b-4ebb-9f5b-a8ff3e4516b4" />
 ***
-#### Lab 6-2 NAT Configuration
+#### Lab 6-2 PAT Configuration
 * #### Router 1 Interfaces
   * `hostname Router1`
   * `interface fa0/0`
