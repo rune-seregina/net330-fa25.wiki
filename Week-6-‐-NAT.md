@@ -16,6 +16,10 @@
     * [Gateway of Last Resort](#gateway-of-last-resort)
     * [PAT](#pat)
     * [Testing](#testing)
+  * [Lab 6-3: Champlain Example)(#lab-6-3-champlain-example-lab)
+    * [Configure IP addressing/gateways on all PC's and Servers using the IP Subnet Table provided](#configure-ip-addressinggateways-on-all-pcs-and-servers-using-the-ip-subnet-table-provided)
+    * [Configure PAT on CC Border Router so that Foster and Skiff PC's can ping the BT server.(45 POINTS)](#configure-pat-on-cc-border-router-so-that-foster-and-skiff-pcs-can-ping-the-bt-server45-points)
+    * [Configure Static NAT on Border Router so that BT Server can access the Ireland Pub Web Server(15 POINTS)](#configure-static-nat-on-border-router-so-that-bt-server-can-access-the-ireland-pub-web-server15-points)
 ***
 x
 ***
@@ -123,7 +127,7 @@ x
 ***
 #### Lab 6-3 Champlain Example Lab
 * Goals:
-  * Configure IP addressing/gateways on all PC's and Servers using the IP Subnet Table provided
+  * #### Configure IP addressing/gateways on all PC's and Servers using the IP Subnet Table provided
     * <img width="965" height="691" alt="image" src="https://github.com/user-attachments/assets/bdd8a742-2f5c-41ba-b694-7ebf81625779" />
     * Burlington Telecom Server: 153.104.18.2/24
     * Foster PC1: 192.168.3.2
@@ -132,7 +136,7 @@ x
     * Pub Web SRV: 192.168.7.3
     * Skiff PC1: 192.168.1.2
     * Skiff PC2: 192.168.1.3
-  * Configure PAT on CC Border Router so that Foster and Skiff PC's can ping the BT server.(45 POINTS)
+  * #### Configure PAT on CC Border Router so that Foster and Skiff PC's can ping the BT server.(45 POINTS)
     * Remember: Foster and Skiff are using private IP addresses (192.168....) - so they can use a shared public IP to access Internet services (such as the Burlington Telecom Server)
     * CC Router inside/outside NAT
       * `interface fa0/0` (internal backbone network)
@@ -150,7 +154,7 @@ x
       * <img width="628" height="188" alt="image" src="https://github.com/user-attachments/assets/5a1295c1-5183-49f3-8c05-bf1c2915125f" />
       * <img width="734" height="45" alt="image" src="https://github.com/user-attachments/assets/500afd82-7286-4a7a-9716-0bbf7bab1899" />
       * <img width="724" height="44" alt="image" src="https://github.com/user-attachments/assets/a0e2cc86-862f-4c61-bd77-8c750f3b3ebb" />
-  * Configure Static NAT on Border Router so that BT Server can access the Ireland Pub Web Server(15 POINTS)
+  * #### Configure Static NAT on Border Router so that BT Server can access the Ireland Pub Web Server(15 POINTS)
     * Pub Web Server is assigned a 192.168.7.0/24 address - but needs to be reached on a 219.93.144.0 address by BT server
     * CC Router Map Internal Pub Web Server Address to public address
       * `ip nat inside source static 192.168.7.1 219.93.144.3`
