@@ -16,7 +16,7 @@
     * [Gateway of Last Resort](#gateway-of-last-resort)
     * [PAT](#pat)
     * [Testing](#testing)
-  * [Lab 6-3: Champlain Example)(#lab-6-3-champlain-example-lab)
+  * [Lab 6-3: Champlain Example](#lab-6-3-champlain-example-lab)
     * [Configure IP addressing/gateways on all PC's and Servers using the IP Subnet Table provided](#configure-ip-addressinggateways-on-all-pcs-and-servers-using-the-ip-subnet-table-provided)
     * [Configure PAT on CC Border Router so that Foster and Skiff PC's can ping the BT server.(45 POINTS)](#configure-pat-on-cc-border-router-so-that-foster-and-skiff-pcs-can-ping-the-bt-server45-points)
     * [Configure Static NAT on Border Router so that BT Server can access the Ireland Pub Web Server(15 POINTS)](#configure-static-nat-on-border-router-so-that-bt-server-can-access-the-ireland-pub-web-server15-points)
