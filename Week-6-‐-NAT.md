@@ -107,10 +107,14 @@ x
       * `ip nat outside`
     * Create Address Pool "test" for Public IP addresses that 192.168 clients can use. It only has 1 IP in the pool (30.0.0.120).
       * `ip nat pool test 30.0.0.120 30.0.0.120 netmask 255.0.0.0`
+        * Syntax: `ip nat pool <pool-name> <start-ip> <end-ip> netmask <netmask>`
     * Create an access-list that defines which internal IP's can use the Public IP pool test
       * `access-list 1 permit 192.168.0.0 0.0.0.255`
+        * Syntax: `access-list <access-list-number> permit <source-network> <wildcard-mask>`
+        * wildcard mask is associated with source network and determines which bits in the IP address must match
     * Assign the pool + access rule to an interface. Says that access-list 1 (192.168 addresses) can be translated to the PAT IP from pool "test" when going from the "inside" to "outside". Overload states that the IP can be used by many (up to 64,000) clients.
       * `ip nat inside source list 1 pool test overload`
+      * Syntax: `ip nat inside source list {access-list-number | access-list-name} pool pool-name [overload]`
 * #### Testing
   * Open web browser and browser to 20.0.0.2 from PCs
   * On Router 1:
