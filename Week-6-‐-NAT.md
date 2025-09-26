@@ -151,7 +151,7 @@ x
       * <img width="734" height="45" alt="image" src="https://github.com/user-attachments/assets/500afd82-7286-4a7a-9716-0bbf7bab1899" />
       * <img width="724" height="44" alt="image" src="https://github.com/user-attachments/assets/a0e2cc86-862f-4c61-bd77-8c750f3b3ebb" />
   * Configure Static NAT on Border Router so that BT Server can access the Ireland Pub Web Server(15 POINTS)
-    * You want Internet users to be able to access your internal Public web server - but it is using a private address
     * Pub Web Server is assigned a 192.168.7.0/24 address - but needs to be reached on a 219.93.144.0 address by BT server
-    * Use Lab 6-1 as a reference
-
+    * CC Router Map Internal Pub Web Server Address to public address
+      * `ip nat inside source static 192.168.7.1 219.93.144.3`
+    * <img width="857" height="372" alt="image" src="https://github.com/user-attachments/assets/d1330ef5-e069-4b6f-9e30-c6311ea77593" />
