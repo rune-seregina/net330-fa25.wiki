@@ -21,4 +21,7 @@ West | 10.17.40.0 | 255.255.255.0 | 10.17.40.1 | West-Router
   * turn on gig0/0 and gig0/1 for west-router, datacenter-router, and east-router
   * turn on gig0/2 for datacenter-router and gig0/0 on border-router
   * west-router
-    * 
+    * gig0/1: 10.17.40.1/24 (West-Router --> West-Switch)
+    * gig0/0: 10.17.1.34/30 (West-Router --> DataCenter-Router)
+  * east-router
+    * gig0/1
