@@ -143,7 +143,7 @@
       * `access-list 1 permit 192.168.1.0 0.0.0.255` (Foster network)
       * `access-list 1 permit 192.168.3.0 0.0.0.255` (Skiff network)
     * CC Router PAT
-      * `ip nat pool champ_pool 216.93.144.120 216.93.144.120 netmask 255.0.0.0`
+      * `ip nat pool champ_pool 219.93.144.120 219.93.144.120 netmask 255.0.0.0`
       * `ip nat inside source list 1 pool champ_pool overload`
     * Must demonstrate that NAT is working by showing ip nat translation table.  You will need to ping the server from CC pc's to generate entries in the table
       * <img width="628" height="188" alt="image" src="https://github.com/user-attachments/assets/5a1295c1-5183-49f3-8c05-bf1c2915125f" />
