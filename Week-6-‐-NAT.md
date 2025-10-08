@@ -18,8 +18,6 @@
     * [Configure PAT on CC Border Router so that Foster and Skiff PC's can ping the BT server.(45 POINTS)](#configure-pat-on-cc-border-router-so-that-foster-and-skiff-pcs-can-ping-the-bt-server45-points)
     * [Configure Static NAT on Border Router so that BT Server can access the Ireland Pub Web Server(15 POINTS)](#configure-static-nat-on-border-router-so-that-bt-server-can-access-the-ireland-pub-web-server15-points)
 ***
-x
-***
 #### Lab 6-1: Static NAT Configuration
 * <img width="472" height="266" alt="image" src="https://github.com/user-attachments/assets/4a4bbd7d-d36e-49b1-b9be-7948ed7853e1" />
 * #### Router 1 Interface Config
