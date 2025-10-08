@@ -24,4 +24,40 @@ West | 10.17.40.0 | 255.255.255.0 | 10.17.40.1 | West-Router
     * gig0/1: 10.17.40.1/24 (West-Router --> West-Switch)
     * gig0/0: 10.17.1.34/30 (West-Router --> DataCenter-Router)
   * east-router
-    * gig0/1
+    * gig0/1: 10.17.20.1/24 (East-Router --> East-Switch)
+    * gig0/0: 10.17.1.22/30 (East-Router --> DataCenter-Router)
+  * datacenter-router
+    * gig0/1: 10.17.1.33/30 (datacenter-router --> west-router)
+    * gig0/0: 10.17.1.21/30 (datacenter-router --> east-router)
+    * gig0/2: 10.17.1.2/30 (datacenter-router --> border-router)
+  * border-router
+    * gig0/9: 10.17.1.1/30 (border-router --> datacenter-router)
+  * <img width="874" height="643" alt="image" src="https://github.com/user-attachments/assets/a39e63f6-4736-41e9-afdb-c05fd397b751" />
+* #### OSPF
+  * On every router: 
+    * `router ospf 1`
+  * advertise on area 0 to all connected networks
+    * west-router: 
+      * `network 10.17.40.0 0.0.0.255 area 0`
+      * `network 10.17.1.32 0.0.0.3 area 0`
+    * east-router: 
+      * `network 10.17.20.0 0.0.0.255 area 0`
+      * `network 10.17.1.20 0.0.0.3 area 0`
+    * datacenter-router: 
+      * `network 10.17.1.32 0.0.0.3 area 0`
+      * `network 10.17.1.20 0.0.0.3 area 0`
+      * `network 10.17.1.0 0.0.0.3 area 0`
+    * border-router
+      * `network 10.17.1.0 0.0.0.3 area 0`
+* #### Screenshot submissions
+  * Successful ping of East and West PC
+    * <img width="377" height="23" alt="image" src="https://github.com/user-attachments/assets/b5e68a51-7043-4c46-ab14-a1972ed83661" />
+    * <img width="466" height="220" alt="image" src="https://github.com/user-attachments/assets/229bc835-78dc-4a3c-a10c-5816a5632272" />
+  * Output of "sh ip route" on Data Center Router (this should show that all of the networks are in the table, with East and West acquired through OSPF)
+    * <img width="656" height="335" alt="image" src="https://github.com/user-attachments/assets/da7d533f-682f-464a-8e37-345f17d938db" />
+  * Output of "sh ip route" on East Router
+    * <img width="655" height="316" alt="image" src="https://github.com/user-attachments/assets/bccbdcc3-2529-4461-8fca-cca74bb43ebb" />
+  * Output of "sh ip route" on West Router
+    * <img width="664" height="320" alt="image" src="https://github.com/user-attachments/assets/e93cd857-557d-433c-8ea7-e4a4132c07e9" />
+* #### Packet Tracer File
+  * https://drive.google.com/file/d/1Bat2u-gRr9KoQ8xngj_63veZGDfFLEKN/view?usp=sharing
