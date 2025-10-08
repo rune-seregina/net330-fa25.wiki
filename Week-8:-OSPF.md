@@ -1,8 +1,13 @@
 **Table of contents**
 * Technical Content
-  * [Lab 8-1B: OSPF PT Activity](#lab-6-1-static-nat-configuration)
+  * [Lab 8-1B: OSPF PT Activity](#lab-8-1b-ospf-pt-activity)
+    * [Edge Config](#edge-config)
+    * [Router Config](#router-config)
+    * [OSPF](#ospf)
+    * [Screenshot Submissions](#screenshot-submissions)
+    * [Packet Tracer File](#packet-tracer-file)
 ***
-#### Lab 8-1B: Static NAT Configuration
+#### Lab 8-1B: OSPF PT Activity
 Network Name | Network Address | Subnet Mask | Default Gateway | Router acting as Gateway
 -- | -- | -- | -- | --
 Border-to-Data Center | 10.17.1.0 | 255.255.255.248 | 10.17.1.1 | Border
@@ -17,7 +22,7 @@ West | 10.17.40.0 | 255.255.255.0 | 10.17.40.1 | West-Router
   * East-PC
     * IP Address: 10.17.20.100/24
     * Default Gateway: 10.17.20.1
-* #### Other config
+* #### Router config
   * turn on gig0/0 and gig0/1 for west-router, datacenter-router, and east-router
   * turn on gig0/2 for datacenter-router and gig0/0 on border-router
   * west-router
