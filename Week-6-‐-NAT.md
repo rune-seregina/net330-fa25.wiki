@@ -138,7 +138,7 @@
       * `ip nat inside`
       * `interface fa0/0` (cc-bt external network)
       * `ip nat outside`
-      * `ip route 0.0.0.0 0.0.0.0 219.93.144.0`
+      * `ip route 0.0.0.0 0.0.0.0 219.93.144.2`
     * CC Router Access list
       * `access-list 1 permit 192.168.1.0 0.0.0.255` (Foster network)
       * `access-list 1 permit 192.168.3.0 0.0.0.255` (Skiff network)
