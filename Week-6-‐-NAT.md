@@ -136,7 +136,7 @@
     * CC Router inside/outside NAT
       * `interface fa0/0` (internal backbone network)
       * `ip nat inside`
-      * `interface fa0/0` (cc-bt external network)
+      * `interface fa0/1` (cc-bt external network)
       * `ip nat outside`
       * `ip route 0.0.0.0 0.0.0.0 219.93.144.2`
     * CC Router Access list
