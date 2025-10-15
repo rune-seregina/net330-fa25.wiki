@@ -5,6 +5,7 @@
     * [Router Config](#router-config)
     * [OSPF](#ospf)
     * [Screenshot Submissions](#screenshot-submissions)
+    * [OSPF Authentication Config](#ospf-authentication-config)
     * [Packet Tracer File](#packet-tracer-file)
 ***
 #### Lab 8-1B: OSPF PT Activity
@@ -64,5 +65,29 @@ West | 10.17.40.0 | 255.255.255.0 | 10.17.40.1 | West-Router
     * <img width="655" height="316" alt="image" src="https://github.com/user-attachments/assets/bccbdcc3-2529-4461-8fca-cca74bb43ebb" />
   * Output of "sh ip route" on West Router
     * <img width="664" height="320" alt="image" src="https://github.com/user-attachments/assets/e93cd857-557d-433c-8ea7-e4a4132c07e9" />
+* #### OSPF Authentication config
+  * Rune-West-Router4
+    * `interface gig0/0` (to Rune-DataCenter-Router3)
+    * `ip ospf message-digest-key 1 md5 password1` (replace password1 with an actual value)
+    * `ip ospf authentication message-digest`
+  * Rune-East-Router2
+    * `interface gig0/0` (to Rune-DataCenter-Router3)
+    * `ip ospf message-digest-key 1 md5 password2`
+    * `ip ospf authentication message-digest`
+  * Rune-Border-Router1
+    * `interface gig0/0` (to Rune-DataCenter-Router3)
+    * `ip ospf message-digest-key 1 md5 password3`
+    * `ip ospf authentication message-digest`
+  * Rune-DataCenter-Router3
+    * `interface gig0/0` (to Rune-East-Router2)
+    * `ip ospf message-digest-key 1 md5 password2`
+    * `ip ospf authentication message-digest`
+    * `interface gig0/1` (to Rune-West-Router4)
+    * `ip ospf message-digest-key 1 md5 password1` 
+    * `ip ospf authentication message-digest`
+    * `interface gig0/2` (to Rune-Border-Router1)
+    * `ip ospf message-digest-key 1 md5 password3`
+    * `ip ospf authentication message-digest`
 * #### Packet Tracer File
-  * https://drive.google.com/file/d/1Bat2u-gRr9KoQ8xngj_63veZGDfFLEKN/view?usp=sharing
+  * https://drive.google.com/file/d/1Bat2u-gRr9KoQ8xngj_63veZGDfFLEKN/view?usp=sharing (pre-OSPF auth)
+  * https://drive.google.com/file/d/11yzxkJxIAIivluJOV-KsjVsPW_fVC2_N/view?usp=sharing (after OSPF auth)
