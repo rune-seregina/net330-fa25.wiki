@@ -8,6 +8,7 @@
     * [Set up OSPF routing](#set-up-ospf-routing)
     * [Ping successfully among BTV-User, BTV-DC, and MTL networks](#ping-successfully-among-btv-user-btv-dc-and-mtl-networks)
     * [Screenshots](#screenshots)
+  * [Lab 9-2 Build-a-Network Challenge 2 (BGP)](#lab-9-2-build-a-network-challenge-2-bgp)
 
 * Conclusion
   * [Reflection](#reflection)
@@ -62,6 +63,38 @@
     * <img width="652" height="232" alt="image" src="https://github.com/user-attachments/assets/fbcfc1c8-2627-42f7-98b1-1c455e311413" />
   * Screenshot of User Laptop pinging Montreal Laptop
     * <img width="509" height="335" alt="image" src="https://github.com/user-attachments/assets/f25547fe-82e5-46e9-a9cf-dadd55833f00" />
+#### Lab 9-2 Build-a-Network Challenge 2 (BGP)
+* #### Extra BTV Router Config
+  * Set default route 0.0.0.0 0.0.0.0 to 192.168.2.1 (ISP) 
+    * `ip route 0.0.0.0 0.0.0.0 192.168.2.1`
+  * Use "default-information originate" in OSPF config to send default route to other routers in the area
+    * `router ospf 1`
+    * `default-information originate`
+  * Use "redistribute ospf 1" in BGP config to advertise all of the Foster 202 Co routes
+    * `router bgp 1`
+    * `redistribute ospf 1`
+  * Change IP of fa0/1 to 192.168.2.2/30 (turn interface on)
+* #### BGP routing for ISPs, Partner, Customer and external Foster 202
+  * BTV Router
+    * `router bgp 1`
+    * `neighbor 192.168.2.1 remote-as 1001`
+  * Vermont ISP Router
+    * fa0/1 = 192.168.2.1/30 (turn interface on)
+    * fa0/0 = 192.168.1.1/30 (turn interface on)
+    * `router bgp 1001`
+    * `neighbor 192.168.2.2 remote-as 1`
+    * `neighbor 192.168.1.2 remote-as 2002`
+  * Pacific ISP Router
+    * fa0/0 = 192.168.1.2/30 (turn interface on)
+    * fa0/1 = 192.168.3.1/30 (turn interface on)
+    * se0/1/0 = 192.168.4.1/30 (turn interface on)
+  * Partner Co Router
+    * fa0/0 = 192.168.3.2/30 (turn interface on)
+    * fa0/1 = 10.15.6.1/24 (turn interface on)
+  * Customer Co Router
+    * se0/1/0 = 192.168.4.2/30 (turn interface on)
+    * fa0/1 = 10.200.24.1 (turn interface on)
+* #### Advertise Networks within that AS
 ***
 #### **Reflection**
 x
