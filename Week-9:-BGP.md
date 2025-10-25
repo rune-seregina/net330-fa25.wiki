@@ -4,16 +4,64 @@
 
 * Technical Content
   * [Lab 9-1: Build-a-Network Challenge 1](#lab-9-1-build-a-network-challenge-1)
+    * [Configure Interfaces](#configure-interfaces)
+    * [Set up OSPF routing](#set-up-ospf-routing)
+    * [Ping successfully among BTV-User, BTV-DC, and MTL networks](#ping-successfully-among-btv-user-btv-dc-and-mtl-networks)
+    * [Screenshots](#screenshots)
 
 * Conclusion
   * [Reflection](#reflection)
 ***
 #### Lab 9-1: Build-a-Network Challenge 1
-*Only configure Foster 202 Co. Network - ISP's and Remote Sites are the next lab (Challenge 2)*
-* Configure Interfaces 
-* Configure BTV Multi-Layer Switch VLANs 
-* Set up OSPF Routing
-* Ping successfully among BTV-User, BTV-DC, and MTL networks
+* Only configure Foster 202 Co. Network - ISP's and Remote Sites are the next lab (Challenge 2)*
+* #### Configure Interfaces 
+  * MTL Router:
+    * fa0/0 --> MTL switch (fa0/1): 172.16.20.1/24 (+ turn interface on)
+  * BTV Dist Multi Multilayer Router
+    * already has users vlan (5) and data center vlan (6) as seen by `show vlan brief`
+    * `interface fa0/2`
+    * `switchport access vlan 5`
+    * `interface fa0/6`
+    * `switchport access vlan 6`
+    * `interface vlan 5`
+    * `ip address 172.16.5.1 255.255.255.0`
+    * `interface vlan 6`
+    * `ip address 172.16.6.1 255.255.255.0`
+    * interface vlan 10`
+    * `ip address 172.16.10.2`
+* #### Set up OSPF Routing
+  * MTL Router
+    * assign interface Se0/1/0 IP address 172.16.0.2/30 (and turn it on)
+    * `router ospf 1`
+    * `network 172.16.20.0 0.0.0.255 area 0`
+    * `network 172.16.0.0 0.0.0.3 area 0`
+  * BTV Dist Multi Multilayer Router
+    * `ip routing`
+    * make gig0/1 a trunk port
+    * `router ospf 1`
+    * `network 172.16.5.0 0.0.0.255 area 0`
+    * `network 172.16.6.0 0.0.0.255 area 0`
+    * `network 172.16.10.0 0.0.0.255 area 0`
+  * BTV Router
+    * assign fa0/0 IP address: 172.16.10.1/24 (and turn it on)
+    * assign se0/1/0 IP address: 172.16.0.1/30 (and turn it on)
+    * `router ospf 1`
+    * `network 172.16.0.0 0.0.0.3 area 0`
+    * `network 172.16.10.0 0.0.0.255 area 0`
+* #### Ping successfully among BTV-User, BTV-DC, and MTL networks
+  * DC to MTL
+    * <img width="502" height="335" alt="image" src="https://github.com/user-attachments/assets/dee8466b-d244-4c93-a7c6-21b2bb6f37b8" />
+  * User to DC
+    * <img width="485" height="199" alt="image" src="https://github.com/user-attachments/assets/008d5e21-a521-441c-8d4c-ed967529ed81" />
+  * MTL to User
+    * <img width="544" height="351" alt="image" src="https://github.com/user-attachments/assets/45039c53-ece0-41d9-baa5-ec8177132f51" />
+* #### Screenshots
+  * Screenshot of  "sh ip route" on BTV-Router
+    * <img width="659" height="224" alt="image" src="https://github.com/user-attachments/assets/5986897b-0f52-463e-8f87-bb8042669636" />
+  * Screenshot of "sh ip route" on MTL-Router
+    * <img width="652" height="232" alt="image" src="https://github.com/user-attachments/assets/fbcfc1c8-2627-42f7-98b1-1c455e311413" />
+  * Screenshot of User Laptop pinging Montreal Laptop
+    * <img width="509" height="335" alt="image" src="https://github.com/user-attachments/assets/f25547fe-82e5-46e9-a9cf-dadd55833f00" />
 ***
 #### **Reflection**
 x
