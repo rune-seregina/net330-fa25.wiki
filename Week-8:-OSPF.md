@@ -11,7 +11,7 @@
 #### Lab 8-1B: OSPF PT Activity
 Network Name | Network Address | Subnet Mask | Default Gateway | Router acting as Gateway
 -- | -- | -- | -- | --
-Border-to-Data Center | 10.17.1.0 | 255.255.255.248 | 10.17.1.1 | Border
+Border-to-Data Center | 10.17.1.0 | 255.255.255.252 | 10.17.1.1 | Border
 East-Router2 to Data Center | 10.17.1.20 | 255.255.255.252 | 10.17.1.21 | East-Router
 DataCenter-to WestRouter4 | 10.17.1.32 | 255.255.255.252 | 10.17.1.33 | Data Center-Router
 East | 10.17.20.0 | 255.255.255.0 | 10.17.20.1 | East-Router
