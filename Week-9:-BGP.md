@@ -9,9 +9,15 @@
     * [Ping successfully among BTV-User, BTV-DC, and MTL networks](#ping-successfully-among-btv-user-btv-dc-and-mtl-networks)
     * [Screenshots](#screenshots)
   * [Lab 9-2 Build-a-Network Challenge 2 (BGP)](#lab-9-2-build-a-network-challenge-2-bgp)
-
+    * [Extra BTV Router Config](#extra-btv-router-config)
+    * [BGP routing for ISPs, Partner, Customer and external Foster 202](#bgp-routing-for-isps-partner-customer-and-external-foster-202)
+    * [Advertise Networks within that AS](#advertise-networks-within-that-as)
+    * [Screenshots II](#screenshots-ii)
 * Conclusion
-  * [Reflection](#reflection)
+  * [Packet Tracer File](#packet-tracer-file)
+***
+#### Resources & Guides
+* N/A
 ***
 #### Lab 9-1: Build-a-Network Challenge 1
 * Only configure Foster 202 Co. Network - ISP's and Remote Sites are the next lab (Challenge 2)*
@@ -111,9 +117,15 @@
     * network 10.200.24.0 mask 255.255.255.0
 * #### Screenshots II 
   * Screenshot of "sh ip route" on Pacific ISP
+    * <img width="651" height="426" alt="image" src="https://github.com/user-attachments/assets/4f99fe55-5d48-4091-b08f-97556a1caf4b" />
   * Screenshot of "sh ip route" on Vermont ISP
+    * <img width="665" height="395" alt="image" src="https://github.com/user-attachments/assets/a6686223-175f-42c7-ab34-961d9d9dec76" />
   * Screenshot of "sh ip route" on BTV-Router
+    * <img width="676" height="378" alt="image" src="https://github.com/user-attachments/assets/ead807a7-0138-42ff-8b10-4c223dd5aab8" />
   * Screenshot of Customer PC pinging Data-Center Station
+    * <img width="737" height="447" alt="image" src="https://github.com/user-attachments/assets/d38a7b07-0cea-4b7f-8c53-f2aa41ddcbdf" />
+
 ***
-#### **Reflection**
-x
+#### Packet Tracer File
+* https://drive.google.com/file/d/1_HiagUIn47uOLc60OamV3659OV1uWrJf/view?usp=sharing
+* <img width="1416" height="663" alt="image" src="https://github.com/user-attachments/assets/1ed90142-7b83-412d-ac32-b9ebffc90f00" />
