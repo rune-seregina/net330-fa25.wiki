@@ -71,30 +71,49 @@
     * `router ospf 1`
     * `default-information originate`
   * Use "redistribute ospf 1" in BGP config to advertise all of the Foster 202 Co routes
-    * `router bgp 1`
+    * `router bgp 3033`
     * `redistribute ospf 1`
   * Change IP of fa0/1 to 192.168.2.2/30 (turn interface on)
 * #### BGP routing for ISPs, Partner, Customer and external Foster 202
   * BTV Router
-    * `router bgp 1`
-    * `neighbor 192.168.2.1 remote-as 1001`
+    * `router bgp 3033`
+    * `neighbor 192.168.2.1 remote-as 1010`
   * Vermont ISP Router
     * fa0/1 = 192.168.2.1/30 (turn interface on)
     * fa0/0 = 192.168.1.1/30 (turn interface on)
-    * `router bgp 1001`
-    * `neighbor 192.168.2.2 remote-as 1`
-    * `neighbor 192.168.1.2 remote-as 2002`
+    * `router bgp 1010`
+    * `neighbor 192.168.2.2 remote-as 3033`
+    * `neighbor 192.168.1.2 remote-as 2054`
   * Pacific ISP Router
     * fa0/0 = 192.168.1.2/30 (turn interface on)
     * fa0/1 = 192.168.3.1/30 (turn interface on)
     * se0/1/0 = 192.168.4.1/30 (turn interface on)
+    * `router bgp 2054`
+    * `neighbor 192.168.1.1 remote-as 1010`
+    * `neighbor 192.168.3.2 remote-as 34908`
+    * `neighbor 192.168.4.2 remote-as 5132`
   * Partner Co Router
     * fa0/0 = 192.168.3.2/30 (turn interface on)
     * fa0/1 = 10.15.6.1/24 (turn interface on)
+    * `router bgp 34908`
+    * `neighbor 192.168.3.1 remote-as 2054`
   * Customer Co Router
     * se0/1/0 = 192.168.4.2/30 (turn interface on)
-    * fa0/1 = 10.200.24.1 (turn interface on)
+    * fa0/1 = 10.200.24.1/24 (turn interface on)
+    * `router bgp 5132`
+    * `neighbor 192.168.4.1 remote-as 2054`
 * #### Advertise Networks within that AS
+  * Partner Co Advertises 10.15.6.0/24
+    * `router bgp 34908`
+    * `network 10.15.6.0 mask 255.255.255.0`
+  * Customer Co Advertises 10.200.24.1
+    * `router bgp 5132`
+    * network 10.200.24.0 mask 255.255.255.0
+* #### Screenshots II 
+  * Screenshot of "sh ip route" on Pacific ISP
+  * Screenshot of "sh ip route" on Vermont ISP
+  * Screenshot of "sh ip route" on BTV-Router
+  * Screenshot of Customer PC pinging Data-Center Station
 ***
 #### **Reflection**
 x
