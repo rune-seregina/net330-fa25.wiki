@@ -44,7 +44,7 @@
     * `network 172.16.0.0 0.0.0.3 area 0`
   * BTV Dist Multi Multilayer Router
     * `ip routing`
-    * make gig0/1 a trunk port
+    * make sure fa0/1 is on VLAN 10
     * `router ospf 1`
     * `network 172.16.5.0 0.0.0.255 area 0`
     * `network 172.16.6.0 0.0.0.255 area 0`
