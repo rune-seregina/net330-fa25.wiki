@@ -15,3 +15,8 @@ Examines the basic principles and methodologies used in the design of both local
 [Week 5: DNS](https://github.com/rune-seregina/net330-fa25/wiki/Week-5-%E2%80%90-DNS) <br></br>
 
 [Week 6: NAT](https://github.com/rune-seregina/net330-fa25/wiki/Week-6-%E2%80%90-NAT) <br></br>
+
+[Week 8: OSPF](https://github.com/rune-seregina/net330-fa25/wiki/Week-8:-OSPF) <br></br>
+
+[Week 9: BGP](https://github.com/rune-seregina/net330-fa25/wiki/Week-9:-BGP) <br></br>
+
