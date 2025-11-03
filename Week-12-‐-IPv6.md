@@ -4,6 +4,15 @@
 
 * Technical Content
   * [Lab 12-1 IPv6 PT Lab](#lab-12-1-ipv6-pt-lab)
+    * [Guidelines](#guidelines)
+    * [Configure the Champlain College Router](#configure-the-champlain-college-router)
+    * [Config Champlain Host using SLAAC](#config-champlain-host-using-slaac)
+    * [Configure the Middlebury Router](#configure-the-middlebury-router)
+    * [Config Middlebury Host using SLAAC](#config-middlebury-host-using-slaac)
+    * [Configure VTEL Router](#configure-vtel-router)
+    * [Configure Middlebury and Champlain router ISP interfaces to get IPv6 addresses](#configure-middlebury-and-champlain-router-isp-interfaces-to-get-ipv6-addresses)
+    * [Configure IPv6 RIP so that the Routes are Broadcast](#configure-ipv6-rip-so-that-the-routes-are-broadcast)
+    * [Submit](#submit)
 ***
 #### Resources & Guides
 * x
@@ -54,3 +63,18 @@
     * `interface fa0/0`
     * `ipv6 address autoconfig`
 * #### Configure IPv6 RIP so that the Routes are Broadcast
+  * CC and MC Routers
+    * `interface fa0/0`
+    * `ipv6 rip process1 enable`
+    * `interface fa0/1`
+    * `ipv6 rip process1 enable`
+  * VTEL Router
+    * `interface fa0/0`
+    * `ipv6 rip process1 enable`
+* #### Submit:
+  * Screenshots of output from "show ipv6 route" command on all 3 routers
+    * <img width="607" height="336" alt="image" src="https://github.com/user-attachments/assets/007ee559-d495-4047-93c3-132eba18819f" />
+    * <img width="626" height="306" alt="image" src="https://github.com/user-attachments/assets/1ec28eac-26a4-4ccf-968f-5b499607c681" />
+    * <img width="612" height="336" alt="image" src="https://github.com/user-attachments/assets/8d45e43a-97a0-44c7-96bb-b8c2c75ae603" />
+  * Screenshot of successful ping using ipv6 address between Champlain and Middlebury hosts
+    * <img width="617" height="57" alt="image" src="https://github.com/user-attachments/assets/15151651-56ef-4dad-ac51-0bed0c62915f" />
