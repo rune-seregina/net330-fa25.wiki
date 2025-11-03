@@ -16,8 +16,6 @@
       * [Test the ACL R1](#test-the-acl-r1)
     * [Complete 2  out of 3 Additional Configurations (listed as Bonus Tasks in .pka) using Extended Access Lists on the appropriate router](#complete-2--out-of-3-additional-configurations-listed-as-bonus-tasks-in-pka-using-extended-access-lists-on-the-appropriate-router)
     * [Screenshot submission of all but VTY Line](#screenshot-submission-of-all-but-vty-line)
-* Conclusion
-  * [Packet Tracer File](#packet-tracer-file)
 ***
 #### Resources & Guides
 * x
