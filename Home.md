@@ -20,3 +20,6 @@ Examines the basic principles and methodologies used in the design of both local
 
 [Week 9: BGP](https://github.com/rune-seregina/net330-fa25/wiki/Week-9:-BGP) <br></br>
 
+[Week 11: Network Zoning](https://github.com/rune-seregina/net330-fa25/wiki/Week-11:-Network-Zoning) <br></br>
+
+[Week 12: IPv6](https://github.com/rune-seregina/net330-fa25/wiki/Week-12-%E2%80%90-IPv6)<br></br>
