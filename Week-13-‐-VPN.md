@@ -25,3 +25,6 @@
     * DEFAULT ROUTE
       * `ip route 0.0.0.0 0.0.0.0 140.230.18.1`
   * Middlebury Server: 192.168.25.50
+* #### Configure Champlain Router
+  * Create Access List
+    * `access-list 101 permit ip 172.16.84.0 0.0.0.255 192.168.25.0 0.0.0.255`
