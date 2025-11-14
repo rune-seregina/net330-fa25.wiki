@@ -4,6 +4,10 @@
 
 * Technical Content
   * [Lab 13-1 IPSec PT 1](#lab-12-1-ipv6-pt-lab)
+    * [Assign IP addresses and Routes](#assign-ip-addresses-and-routes)
+    * [Configure Champlain Router](#configure-champlain-router)
+    * [Configure Middlebury Router](#configure-middlebury-router)
+    * [SUBMIT: Screenshots showing the full output of "show crypto ipsec sa" from both the Champlain and Middlebury Router showing that packets were encrypted/decrypted](#submit-screenshots-showing-the-full-output-of-show-crypto-ipsec-sa-from-both-the-champlain-and-middlebury-router-showing-that-packets-were-encrypteddecrypted)
 ***
 #### Resources & Guides
 * x
@@ -41,14 +45,14 @@
   * Create the transform-set "VPN-SET" to use esp-aes and esp-sha-hmac as your cryptographic settings:
     * `crypto ipsec transform-set VPN-SET esp-aes esp-sha-hmac`
   * Create the crypto map "VPN-MAP" that binds all of the Phase 2 parameters together. We will use sequence number 10 and identify it as an ipsec-isakmp map.
-    * `crypto map VPN-MAP 10 ipsec-isakmp
+    * `crypto map VPN-MAP 10 ipsec-isakmp`
     * `description VPN connection to Middlebury`
     * `set peer 140.230.18.2`
     * `set transform-set VPN-SET`
     * `match address 101`
   * Configure the "crypto map" on the outgoing interface
-    * interface FastEthernet 0/0
-    * crypto map VPN-MAP
+    * `interface FastEthernet 0/0`
+    * `crypto map VPN-MAP`
 * #### Configure Middlebury Router
   * Create Access List
     * `access-list number permit ip src_net  src_mask_wildcard  dst_net  dst_mask_wildcard`
@@ -65,11 +69,14 @@
   * Create the transform-set "VPN-SET" to use esp-aes and esp-sha-hmac as your cryptographic settings:
     * `crypto ipsec transform-set VPN-SET esp-aes esp-sha-hmac`
   * Create the crypto map "VPN-MAP" that binds all of the Phase 2 parameters together. We will use sequence number 10 and identify it as an ipsec-isakmp map.
-    * `crypto map VPN-MAP 10 ipsec-isakmp
+    * `crypto map VPN-MAP 10 ipsec-isakmp`
     * `description VPN connection to Champlain`
     * `set peer 216.93.144.2`
     * `set transform-set VPN-SET`
     * `match address 101`
   * Configure the "crypto map" on the outgoing interface
-    * interface FastEthernet 0/0
-    * crypto map VPN-MAP
+    * `interface FastEthernet 0/0`
+    * `crypto map VPN-MAP`
+* #### SUBMIT: Screenshots showing the full output of "show crypto ipsec sa" from both the Champlain and Middlebury Router showing that packets were encrypted/decrypted
+  * <img width="638" height="667" alt="image" src="https://github.com/user-attachments/assets/1816ac2a-c1de-4011-b706-628effddf2ee" />
+  * <img width="615" height="666" alt="image" src="https://github.com/user-attachments/assets/e05694ae-94c1-4393-ab1e-494d17274c64" />
