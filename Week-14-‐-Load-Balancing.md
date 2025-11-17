@@ -1,12 +1,17 @@
 **Table of contents**
-* Intro
-  * [Resources & Guides](#resources--guides)
-
 * Technical Content
   * [Lab 14-1 HAProxy Load Balancer](#lab-14-1-haproxy-load-balancer)
-***
-#### Resources & Guides
-* x
+    * [2 Web Server Setup](#2-web-server-setup)
+    * [HAProxy Setup](#haproxy-setup)
+    * [Configuring Load Balancing in HAProxy](#configuring-load-balancing-in-haproxy)
+    * [Enable HAProxy Logging](#enable-haproxy-logging)
+      * [D. Submit screenshot of haproxy log showing roundrobin connection attempts](#d-submit-screenshot-of-haproxy-log-showing-roundrobin-connection-attempts)
+    * [Configure Health Checks](#configure-health-checks)
+      * [D. Submit screenshots of the haproxy.log showing server 2 going down and up again](#d-submit-screenshots-of-the-haproxylog-showing-server-2-going-down-and-up-again)
+    * [Many backend servers do not use standard ports so change the web server Apache listening ports on server1 and server2 from 80 to 8008](#many-backend-servers-do-not-use-standard-ports-so-change-the-web-server-apache-listening-ports-on-server1-and-server2-from-80-to-8008)
+      * [Submit: Screenshots of:](#submit-screenshots-of)
+    * [Update the HTTP Checks to look for specific URL](#update-the-http-checks-to-look-for-specific-url)
+      * [Submit: Screenshot of logfile showing Layer 7 Down/Up messages](#submit-screenshot-of-logfile-showing-layer-7-downup-messages)
 ***
 #### Lab 14-1 HAProxy Load Balancer
 #### 2 Web Server Setup
@@ -46,14 +51,14 @@
   * Refresh - use different browsers etc. and you should see it switch between Server1 and Server2!
     * <img width="733" height="141" alt="image" src="https://github.com/user-attachments/assets/30323870-3d6b-4715-8f4c-da5a9b1cec7a" />
     * <img width="741" height="133" alt="image" src="https://github.com/user-attachments/assets/a187767e-cf21-402c-bc5a-4f7efbe39998" />
-#### III. Enable HAProxy Logging
+#### Enable HAProxy Logging
 * A. Configure rsyslog config file /etc/rsyslog.conf  
   * <img width="1133" height="375" alt="image" src="https://github.com/user-attachments/assets/7a4d9fdd-0819-403e-8755-c7d256437fb7" />
 * B. Restart HAproxy
 * C. do a "tail -f /var/log/haproxy.log" and make connections from your workstation browser to your "frontend".  The connections should be logged
 * #### D. Submit screenshot of haproxy log showing roundrobin connection attempts
   * <img width="1283" height="253" alt="image" src="https://github.com/user-attachments/assets/3efe2fa3-f924-4d08-96ad-f636dd29ef51" />
-####  IV. Configure Health Checks
+#### Configure Health Checks
 * A. Enable Health Checks for the Backend Servers
   * Edit the haproxy.cfg file
   * In the "backend" section add "check" after the server definitions 
@@ -63,6 +68,7 @@
   * Run a tail -f /var/log/haproxy.log
   * shutdown Server2
   * Wait for a bit and monitor the log
+  * #### D. Submit screenshots of the haproxy.log showing server 2 going down and up again
   * You should see a "server2 is Down" message
     * <img width="1281" height="36" alt="image" src="https://github.com/user-attachments/assets/ab775ac7-5928-41dd-a1d4-1134732bb0b8" />
   * Try and connect to the Frontend IP - you should only get Server1 responses
@@ -83,7 +89,7 @@
 * On HAPROXY
   * change backend server ports to 8008
   * `systemctl restart haproxy`
-* Submit: screenshots of:
+* #### Submit: screenshots of:
   * server listening on port 8008
     * <img width="368" height="98" alt="image" src="https://github.com/user-attachments/assets/fa8b5256-f871-4033-8cf2-290ec6b85460" />
     * <img width="402" height="89" alt="image" src="https://github.com/user-attachments/assets/55fcc04d-a258-4a9b-91cc-a34ae0bf4a08" />
