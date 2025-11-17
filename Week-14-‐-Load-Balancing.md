@@ -3,12 +3,12 @@
   * [Resources & Guides](#resources--guides)
 
 * Technical Content
-  * [Lab 14-1 HAProxy Load Balancer](#lab-12-1-ipv6-pt-lab)
+  * [Lab 14-1 HAProxy Load Balancer](#lab-14-1-haproxy-load-balancer)
 ***
 #### Resources & Guides
 * x
 ***
-#### Lab 13-1 IPSec PT 1
+#### Lab 14-1 HAProxy Load Balancer
 #### 2 Web Server Setup
 * Run dhclient to get an IP address on each
   * Server 1: 192.168.1.33
